@@ -1,0 +1,4 @@
+method,num_herders,episodes,success_rate,success_within_500_rate,avg_steps,avg_steps_success_only,avg_steps_success_within_500_only,avg_switches,avg_collect_ratio,avg_drive_steps,avg_collect_steps,avg_final_goal_dist,avg_final_max_radius,avg_final_outlier_count
+classifier_topk_target_policy,1,200,0.96,0.605,479.425,457.734375,326.75206611570246,0.75,0.08928919295254911,437.515,41.91,2.6376150499284265,1.921064555644989,0.19
+classifier_topk_target_policy,2,200,0.965,0.77,367.81,344.88082901554407,273.05194805194805,0.83,0.12210704332474016,328.53,39.28,2.7370423240959645,1.895190042257309,0.3
+classifier_topk_target_policy,3,200,0.935,0.7,407.325,366.1229946524064,255.6642857142857,0.885,0.10914823400507068,366.08,41.245,2.638036431968212,2.0237149941921233,0.355

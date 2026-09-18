@@ -1,0 +1,21 @@
+{
+  "design": "matched local sensitivity analysis",
+  "original_setting": "current dynamics profile",
+  "perturbation": "+/-10% one parameter at a time",
+  "matched_episodes_per_setting": 600,
+  "condition_blocks": 12,
+  "episodes_per_block": 50,
+  "bootstrap_samples": 10000,
+  "uncertainty": "stratified paired bootstrap 95% confidence interval",
+  "font": "/home/im3group/.local/share/fonts/Arial.ttf",
+  "outputs": [
+    "figures/fig05_parameter_sensitivity_10pct_success.png",
+    "figures/fig05_parameter_sensitivity_10pct_success.pdf",
+    "figures/fig05_parameter_sensitivity_10pct_success.svg",
+    "figures/fig05_parameter_sensitivity_10pct_absolute_success.png",
+    "figures/fig05_parameter_sensitivity_10pct_absolute_success.pdf",
+    "figures/fig05_parameter_sensitivity_10pct_absolute_success.svg",
+    "data/parameter_sensitivity_10pct_summary.csv",
+    "data/parameter_sensitivity_10pct_paired_episodes.csv"
+  ]
+}

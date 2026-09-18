@@ -1,0 +1,6 @@
+{
+  "selection_threshold": 0.5,
+  "points_per_behavior": 304,
+  "classifier_accuracy": 0.9952015355086372,
+  "interpretation": "Classifier-selected visualization; not an unbiased evaluation of all rollout frames."
+}

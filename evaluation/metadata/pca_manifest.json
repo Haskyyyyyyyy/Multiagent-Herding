@@ -1,0 +1,15 @@
+{
+  "raw_source": "/home/im3group/yuhuan/Farming/collective-responses-of-flocking-sheep-to-herding-dog-main/trajectory_behavior_analysis/classifier_visualizations/before_after_feature_clustering_points.csv",
+  "latent_source": "/home/im3group/yuhuan/Farming/collective-responses-of-flocking-sheep-to-herding-dog-main/trajectory_behavior_analysis/classifier_visualizations/classifier_latent_points.csv",
+  "current_skill_source": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/experiments/paper_final_new_head_8.22/data/current_independent_skill_latent_features.csv",
+  "current_skill_points_available": {
+    "collect": 1876,
+    "drive": 1081
+  },
+  "current_skill_points_per_behavior_plotted": 1081,
+  "classifier_accuracy": 0.9952015355086372,
+  "skill_pca_explained_variance": [
+    0.5659457094542336,
+    0.22634638089192144
+  ]
+}

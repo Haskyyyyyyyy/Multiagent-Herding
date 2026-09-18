@@ -1,0 +1,4 @@
+method,episodes,success_rate,success_within_500_rate,avg_steps,source_dir
+BC+PPO+CF,750,0.9653333333333334,0.768,374.4506666666667,/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/evaluation/skill_gate_no_ref_drive/drive_stageiii_bc_cf_r50_20260828
+PPO+CF (no BC),750,0.9293333333333332,0.7253333333333334,411.14933333333335,/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/evaluation/skill_gate_no_ref_drive/drive_stageiii_no_bc_r50_20260828
+BC+PPO (no CF),750,0.8146666666666667,0.528,535.6733333333333,/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/evaluation/skill_gate_no_ref_drive/drive_stageiii_no_cf_r50_20260828

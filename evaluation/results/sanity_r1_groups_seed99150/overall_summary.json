@@ -1,0 +1,15 @@
+{
+  "methods": [
+    "classifier_topk_target_policy",
+    "outmost_push_rule"
+  ],
+  "num_rows": 120,
+  "overall_success_rate_by_method": {
+    "classifier_topk_target_policy": 0.95,
+    "outmost_push_rule": 0.7833333333333333
+  },
+  "overall_success_within_500_rate_by_method": {
+    "classifier_topk_target_policy": 0.55,
+    "outmost_push_rule": 0.4166666666666667
+  }
+}

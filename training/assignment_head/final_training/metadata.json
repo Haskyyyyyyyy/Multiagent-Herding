@@ -1,0 +1,26 @@
+{
+  "args": {
+    "dataset_npz": "training/assignment_head/dataset/merged_partial_dataset.npz",
+    "records_json": "training/assignment_head/dataset/merged_partial_records.json",
+    "out_dir": "training/assignment_head/final_training",
+    "epochs": 800,
+    "min_epochs": 160,
+    "early_stop_patience": 120,
+    "early_stop_min_delta": 0.0001,
+    "hidden_dim": 128,
+    "batch_groups": 512,
+    "lr": 0.00025,
+    "weight_decay": 0.0001,
+    "seed": 927970,
+    "device": "cpu"
+  },
+  "num_rows": 6733,
+  "num_groups": 2557,
+  "num_train_cases": 1008,
+  "num_val_cases": 113,
+  "best_val_owner_acc": 0.54,
+  "best_val_loss": 0.9200065130591393,
+  "best_epoch": 44,
+  "stop_epoch": 164,
+  "best_path": "models/ours/assignment_head_v2.pt"
+}

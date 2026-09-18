@@ -1,0 +1,88 @@
+{
+  "main_rows": 15000,
+  "dynamic_ablation_rows": 2500,
+  "scale_rows": 720,
+  "figures": [
+    {
+      "figure": "fig01_main_performance_curves",
+      "png_bytes": 869267,
+      "arial_svg": true
+    },
+    {
+      "figure": "fig02_generalization_hso",
+      "png_bytes": 378171,
+      "arial_svg": true
+    },
+    {
+      "figure": "fig03_scale_extrapolation",
+      "png_bytes": 369966,
+      "arial_svg": true
+    },
+    {
+      "figure": "fig04_dynamics_profiles_all_methods",
+      "png_bytes": 355846,
+      "arial_svg": true
+    },
+    {
+      "figure": "fig05_parameter_sensitivity",
+      "png_bytes": 245851,
+      "arial_svg": true
+    },
+    {
+      "figure": "fig06_robustness_margin_violin",
+      "png_bytes": 601632,
+      "arial_svg": true
+    },
+    {
+      "figure": "fig07_classifier_and_assignment_ablations",
+      "png_bytes": 257550,
+      "arial_svg": true
+    },
+    {
+      "figure": "fig08_evaluation_seed_stability",
+      "png_bytes": 219435,
+      "arial_svg": true
+    },
+    {
+      "figure": "fig04_classifier_pca_current_skills",
+      "png_bytes": 765060,
+      "arial_svg": true
+    },
+    {
+      "figure": "fig09_classifier_selected_skill_pca",
+      "png_bytes": 749624,
+      "arial_svg": true
+    },
+    {
+      "figure": "fig05_real_classifier_evidence",
+      "png_bytes": 305608,
+      "arial_svg": true
+    },
+    {
+      "figure": "fig06_real_and_current_skill_trajectories",
+      "png_bytes": 1604266,
+      "arial_svg": true
+    },
+    {
+      "figure": "fig07_behavior_phase_comparison_current_skills",
+      "png_bytes": 383802,
+      "arial_svg": true
+    },
+    {
+      "figure": "fig10_case_study_all_methods",
+      "png_bytes": 2218735,
+      "arial_svg": true
+    },
+    {
+      "figure": "fig12_all_methods_process_snapshots",
+      "png_bytes": 3056571,
+      "arial_svg": true
+    }
+  ],
+  "model_sha256": {
+    "best_visibility_assignment_net.pt": "18fcfd6040608f097480dcc4264c69872491c6d9e56d70ba795f67db65490a4f",
+    "checkpoint_960.pt": "243907e05eb9826c141adeb18e678f52c609d265aaf7b10e700bc2fdee24a166",
+    "drive_ck11370.pt": "e1d79ba6449fa3cc7da709c67b8a65957ab73d9eb8e032174121015b3c8e4ec4",
+    "real_classifier.pt": "291032f6f3b452608de0b39f17d72f1c05cba89a18435d7d9b9f7e83db1f2724"
+  }
+}

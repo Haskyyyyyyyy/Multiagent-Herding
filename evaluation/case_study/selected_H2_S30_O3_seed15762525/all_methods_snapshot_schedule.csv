@@ -1,0 +1,26 @@
+method,phase_percent,step,roles,success,total_steps
+Ours,20,57,Drive+Collect,True,284
+Ours,40,114,Drive+Collect,True,284
+Ours,60,170,Drive+Collect,True,284
+Ours,90,256,Drive+Collect,True,284
+Ours,100,284,Drive+Drive,True,284
+HPG,20,193,,True,966
+HPG,40,386,,True,966
+HPG,60,580,,True,966
+HPG,90,869,,True,966
+HPG,100,966,,True,966
+Outmost Push,20,200,,False,1000
+Outmost Push,40,400,,False,1000
+Outmost Push,60,600,,False,1000
+Outmost Push,90,900,,False,1000
+Outmost Push,100,1000,,False,1000
+Single Mixed PPO,20,200,,False,1000
+Single Mixed PPO,40,400,,False,1000
+Single Mixed PPO,60,600,,False,1000
+Single Mixed PPO,90,900,,False,1000
+Single Mixed PPO,100,1000,,False,1000
+Strombom Rule,20,200,,False,1000
+Strombom Rule,40,400,,False,1000
+Strombom Rule,60,600,,False,1000
+Strombom Rule,90,900,,False,1000
+Strombom Rule,100,1000,,False,1000

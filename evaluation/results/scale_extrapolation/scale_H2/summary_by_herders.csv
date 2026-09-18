@@ -1,0 +1,2 @@
+method,num_herders,episodes,success_rate,success_within_500_rate,avg_steps,avg_steps_success_only,avg_steps_success_within_500_only,avg_switches,avg_collect_ratio,avg_drive_steps,avg_collect_steps,avg_final_goal_dist,avg_final_max_radius,avg_final_outlier_count
+classifier_topk_target_policy,2,240,0.7125,0.20833333333333334,725.875,615.2631578947369,368.42,1.0916666666666666,0.10573362521007365,655.1833333333333,70.69166666666666,4.418320748209953,3.220588495830695,1.1583333333333334

@@ -1,0 +1,12 @@
+{
+  "methods": [
+    "classifier_topk_target_policy"
+  ],
+  "num_rows": 240,
+  "overall_success_rate_by_method": {
+    "classifier_topk_target_policy": 0.7291666666666666
+  },
+  "overall_success_within_500_rate_by_method": {
+    "classifier_topk_target_policy": 0.2791666666666667
+  }
+}

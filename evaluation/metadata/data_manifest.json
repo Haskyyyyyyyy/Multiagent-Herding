@@ -1,0 +1,21 @@
+{
+  "accepted_model": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/successful design/dynamic_role_owner_target_accept_8.21",
+  "closed_loop_protocol": {
+    "visibility": "learned_owner",
+    "budget_mode": "independent_owner_target",
+    "p_collect_threshold": 0.5
+  },
+  "rerun_sources": {
+    "static_full_and_outmost": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/experiments/paper_final_8.21/probes/owner_target_static_full_r50/results/all_roah_refskills_episode_results.csv",
+    "dynamic_ablations": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/experiments/paper_final_8.21/probes/dynamic_split_causal_r50"
+  },
+  "retained_sources": {
+    "unchanged_baselines": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/experiments/paper_final_8.21/data/all_baseline_episode_results_r50.csv",
+    "classifier_and_independent_skill_data": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/experiments/paper_final_8.21/data"
+  },
+  "sha256": {
+    "new_static": "93e1a0dd5c74e0dfe6f53b7eed74d28eff987402028834a180b9ebeb3f920d17",
+    "old_combined": "f879bea3c0a9e5ad70fbcd729f2278e26b0e36214bf5788a7811a80bcfb82350"
+  },
+  "reuse_reason": "The HPG, Outmost Push, Single Mixed PPO, and Strombom implementations, the real-data classifier, the Drive/Collect skills, and the flock dynamics are unchanged. Only closed-loop Ours results that depend on the assignment head are regenerated."
+}

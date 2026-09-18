@@ -1,0 +1,21 @@
+{
+  "figures": [
+    "fig01_main_performance_curves.png",
+    "fig02_generalization_hso.png",
+    "fig03_scale_extrapolation.png",
+    "fig04_classifier_pca_current_skills.png",
+    "fig04_dynamics_profiles_all_methods.png",
+    "fig05_parameter_sensitivity.png",
+    "fig05_real_classifier_evidence.png",
+    "fig06_real_and_current_skill_trajectories.png",
+    "fig06_robustness_margin_violin.png",
+    "fig07_behavior_phase_comparison_current_skills.png",
+    "fig07_classifier_and_assignment_ablations.png",
+    "fig08_evaluation_seed_stability.png",
+    "fig09_classifier_selected_skill_pca.png"
+  ],
+  "font": "/home/im3group/.local/share/fonts/Arial.ttf",
+  "style": "blue-green paper plot; Arial; no background grid",
+  "classifier_decision_threshold": 0.5,
+  "selected_skill_pca_note": "The supplementary selected-segment panel is a visualization, not an unbiased skill-distribution test."
+}

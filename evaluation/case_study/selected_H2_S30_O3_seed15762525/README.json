@@ -1,0 +1,105 @@
+{
+  "purpose": "Qualitative matched case study only; aggregate r50 evaluation remains the quantitative evidence.",
+  "case": {
+    "case_id": 0,
+    "repeat_idx": 0,
+    "episode_seed": 15762525,
+    "num_herders": 2,
+    "num_sheep": 30,
+    "num_outliers": 3,
+    "num_outlier_sheep": 8,
+    "num_outlier_groups": 3,
+    "outlier_group_sizes": "2,3,3"
+  },
+  "protocol": "All five methods were replayed from the same reset seed and current-dynamics configuration.",
+  "accepted_method": {
+    "drive": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/successful design/dynamic_role_owner_target_accept_8.21/models/drive_ck11370.pt",
+    "collect": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/successful design/dynamic_role_owner_target_accept_8.21/models/checkpoint_960.pt",
+    "classifier": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/successful design/dynamic_role_owner_target_accept_8.21/models/real_classifier.pt",
+    "visibility_head": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/successful design/dynamic_role_owner_target_accept_8.21/models/best_visibility_assignment_net.pt",
+    "p_collect_threshold": 0.5,
+    "budget_mode": "independent_owner_target",
+    "hold_until_collect_complete": true
+  },
+  "trajectory_processing": "Raw simulator positions at every environment step; no smoothing, interpolation, or resampling.",
+  "ours_role_runs": [
+    {
+      "start_step": 0,
+      "end_step": 178,
+      "roles": "DC"
+    },
+    {
+      "start_step": 179,
+      "end_step": 251,
+      "roles": "DD"
+    },
+    {
+      "start_step": 252,
+      "end_step": 256,
+      "roles": "DC"
+    },
+    {
+      "start_step": 257,
+      "end_step": 284,
+      "roles": "DD"
+    }
+  ],
+  "role_key": "Each two-character string is ordered by Herder index; C=Collect and D=Drive.",
+  "results": [
+    {
+      "method": "classifier_topk_target_policy",
+      "success": true,
+      "steps": 284,
+      "final_goal_dist": 3.0035483837127686,
+      "final_outlier_count": 0,
+      "goal_x": 14.044899940490723,
+      "goal_y": 8.120393753051758,
+      "goal_radius": 3.826273501877372,
+      "arena_size": 18.371173070873834
+    },
+    {
+      "method": "hpg_shepherding_policy",
+      "success": true,
+      "steps": 966,
+      "final_goal_dist": 0.5729893445968628,
+      "final_outlier_count": 1,
+      "goal_x": 14.044899940490723,
+      "goal_y": 8.120393753051758,
+      "goal_radius": 3.826273501877372,
+      "arena_size": 18.371173070873834
+    },
+    {
+      "method": "outmost_push_rule",
+      "success": false,
+      "steps": 1000,
+      "final_goal_dist": 4.254580020904541,
+      "final_outlier_count": 1,
+      "goal_x": 14.044899940490723,
+      "goal_y": 8.120393753051758,
+      "goal_radius": 3.826273501877372,
+      "arena_size": 18.371173070873834
+    },
+    {
+      "method": "single_mixed_policy",
+      "success": false,
+      "steps": 1000,
+      "final_goal_dist": 8.165233612060547,
+      "final_outlier_count": 0,
+      "goal_x": 14.044899940490723,
+      "goal_y": 8.120393753051758,
+      "goal_radius": 3.826273501877372,
+      "arena_size": 18.371173070873834
+    },
+    {
+      "method": "strombom_rule",
+      "success": false,
+      "steps": 1000,
+      "final_goal_dist": 3.871438980102539,
+      "final_outlier_count": 0,
+      "goal_x": 14.044899940490723,
+      "goal_y": 8.120393753051758,
+      "goal_radius": 3.826273501877372,
+      "arena_size": 18.371173070873834
+    }
+  ]
+}

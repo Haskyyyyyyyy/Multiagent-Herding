@@ -1,0 +1,169 @@
+Methods evaluated:
+- classifier_topk_target_policy | kind=classifier_topk_target | device=cpu
+
+Evaluation cases:
+- methods_filter=classifier_topk
+- case_specs=1-20-0-0-2800931,1-20-0-1-2811035,1-20-0-2-2821139,1-20-0-3-2831243,1-20-0-4-2841347,1-20-0-5-2851451,1-20-0-6-2861555,1-20-0-7-2871659,1-20-0-8-2881763,1-20-0-9-2891867,1-20-0-10-2901971,1-20-0-11-2912075,1-20-0-12-2922179,1-20-0-13-2932283,1-20-0-14-2942387,1-20-0-15-2952491,1-20-0-16-2962595,1-20-0-17-2972699,1-20-0-18-2982803,1-20-0-19-2992907,1-20-1-0-3001202,1-20-1-1-3011306,1-20-1-2-3021410,1-20-1-3-3031514,1-20-1-4-3041618,1-20-1-5-3051722,1-20-1-6-3061826,1-20-1-7-3071930,1-20-1-8-3082034,1-20-1-9-3092138,1-20-1-10-3102242,1-20-1-11-3112346,1-20-1-12-3122450,1-20-1-13-3132554,1-20-1-14-3142658,1-20-1-15-3152762,1-20-1-16-3162866,1-20-1-17-3172970,1-20-1-18-3183074,1-20-1-19-3193178,1-50-0-0-5203121,1-50-0-1-5213225,1-50-0-2-5223329,1-50-0-3-5233433,1-50-0-4-5243537,1-50-0-5-5253641,1-50-0-6-5263745,1-50-0-7-5273849,1-50-0-8-5283953,1-50-0-9-5294057,1-50-0-10-5304161,1-50-0-11-5314265,1-50-0-12-5324369,1-50-0-13-5334473,1-50-0-14-5344577,1-50-0-15-5354681,1-50-0-16-5364785,1-50-0-17-5374889,1-50-0-18-5384993,1-50-0-19-5395097,1-50-1-0-5403392,1-50-1-1-5413496,1-50-1-2-5423600,1-50-1-3-5433704,1-50-1-4-5443808,1-50-1-5-5453912,1-50-1-6-5464016,1-50-1-7-5474120,1-50-1-8-5484224,1-50-1-9-5494328,1-50-1-10-5504432,1-50-1-11-5514536,1-50-1-12-5524640,1-50-1-13-5534744,1-50-1-14-5544848,1-50-1-15-5554952,1-50-1-16-5565056,1-50-1-17-5575160,1-50-1-18-5585264,1-50-1-19-5595368,2-20-0-0-6803762,2-20-0-1-6813866,2-20-0-2-6823970,2-20-0-3-6834074,2-20-0-4-6844178,2-20-0-5-6854282,2-20-0-6-6864386,2-20-0-7-6874490,2-20-0-8-6884594,2-20-0-9-6894698,2-20-0-10-6904802,2-20-0-11-6914906,2-20-0-12-6925010,2-20-0-13-6935114,2-20-0-14-6945218,2-20-0-15-6955322,2-20-0-16-6965426,2-20-0-17-6975530,2-20-0-18-6985634,2-20-0-19-6995738,2-20-1-0-7004033,2-20-1-1-7014137,2-20-1-2-7024241,2-20-1-3-7034345,2-20-1-4-7044449,2-20-1-5-7054553,2-20-1-6-7064657,2-20-1-7-7074761,2-20-1-8-7084865,2-20-1-9-7094969,2-20-1-10-7105073,2-20-1-11-7115177,2-20-1-12-7125281,2-20-1-13-7135385,2-20-1-14-7145489,2-20-1-15-7155593,2-20-1-16-7165697,2-20-1-17-7175801,2-20-1-18-7185905,2-20-1-19-7196009,2-50-0-0-9205952,2-50-0-1-9216056,2-50-0-2-9226160,2-50-0-3-9236264,2-50-0-4-9246368,2-50-0-5-9256472,2-50-0-6-9266576,2-50-0-7-9276680,2-50-0-8-9286784,2-50-0-9-9296888,2-50-0-10-9306992,2-50-0-11-9317096,2-50-0-12-9327200,2-50-0-13-9337304,2-50-0-14-9347408,2-50-0-15-9357512,2-50-0-16-9367616,2-50-0-17-9377720,2-50-0-18-9387824,2-50-0-19-9397928,2-50-1-0-9406223,2-50-1-1-9416327,2-50-1-2-9426431,2-50-1-3-9436535,2-50-1-4-9446639,2-50-1-5-9456743,2-50-1-6-9466847,2-50-1-7-9476951,2-50-1-8-9487055,2-50-1-9-9497159,2-50-1-10-9507263,2-50-1-11-9517367,2-50-1-12-9527471,2-50-1-13-9537575,2-50-1-14-9547679,2-50-1-15-9557783,2-50-1-16-9567887,2-50-1-17-9577991,2-50-1-18-9588095,2-50-1-19-9598199,3-20-0-0-10806593,3-20-0-1-10816697,3-20-0-2-10826801,3-20-0-3-10836905,3-20-0-4-10847009,3-20-0-5-10857113,3-20-0-6-10867217,3-20-0-7-10877321,3-20-0-8-10887425,3-20-0-9-10897529,3-20-0-10-10907633,3-20-0-11-10917737,3-20-0-12-10927841,3-20-0-13-10937945,3-20-0-14-10948049,3-20-0-15-10958153,3-20-0-16-10968257,3-20-0-17-10978361,3-20-0-18-10988465,3-20-0-19-10998569,3-20-1-0-11006864,3-20-1-1-11016968,3-20-1-2-11027072,3-20-1-3-11037176,3-20-1-4-11047280,3-20-1-5-11057384,3-20-1-6-11067488,3-20-1-7-11077592,3-20-1-8-11087696,3-20-1-9-11097800,3-20-1-10-11107904,3-20-1-11-11118008,3-20-1-12-11128112,3-20-1-13-11138216,3-20-1-14-11148320,3-20-1-15-11158424,3-20-1-16-11168528,3-20-1-17-11178632,3-20-1-18-11188736,3-20-1-19-11198840,3-50-0-0-13208783,3-50-0-1-13218887,3-50-0-2-13228991,3-50-0-3-13239095,3-50-0-4-13249199,3-50-0-5-13259303,3-50-0-6-13269407,3-50-0-7-13279511,3-50-0-8-13289615,3-50-0-9-13299719,3-50-0-10-13309823,3-50-0-11-13319927,3-50-0-12-13330031,3-50-0-13-13340135,3-50-0-14-13350239,3-50-0-15-13360343,3-50-0-16-13370447,3-50-0-17-13380551,3-50-0-18-13390655,3-50-0-19-13400759,3-50-1-0-13409054,3-50-1-1-13419158,3-50-1-2-13429262,3-50-1-3-13439366,3-50-1-4-13449470,3-50-1-5-13459574,3-50-1-6-13469678,3-50-1-7-13479782,3-50-1-8-13489886,3-50-1-9-13499990,3-50-1-10-13510094,3-50-1-11-13520198,3-50-1-12-13530302,3-50-1-13-13540406,3-50-1-14-13550510,3-50-1-15-13560614,3-50-1-16-13570718,3-50-1-17-13580822,3-50-1-18-13590926,3-50-1-19-13601030
+- max_eval_cases=0
+- num_cases=240
+
+Scaling:
+- base_sheep=20
+- base_arena_size=15.0
+- base_goal_radius=3.0
+- arena_scale_power=0.5
+- goal_scale_power=0.6
+- collect_only_target_cage_obs=False
+- collect_only_target_mode=shared_farthest
+- goal_radius_extra_per_sheep=0.0
+
+Sheep dynamics:
+- sheep_dynamics_profile=current
+- sheep_dynamics_overrides=
+- resolved_overrides={}
+
+Rule policies:
+- collect_threshold=1.25
+- behind_distance=1.2
+- outmost_push_distance=0.4
+- outmost_distance_weight=0.36
+- outmost_switching_penalty=0.1
+- outmost_quantile=0.45
+- outmost_hull_bonus=0.0
+- outmost_mode=distributed_local
+- outmost_sensing_radius=3.0
+- outmost_overlap_radius=3.0
+- outmost_overlap_weight=1.0
+- outmost_steering_weight=3.0
+
+Paper rule baselines:
+- auletta_target_offset=0.0
+- auletta_target_kp=1.15
+- auletta_tangential_gain=0.0
+- auletta_goal_margin=0.15
+- pierson_kp=1.15
+- pierson_centroid_gain=0.35
+- pierson_base_radius=1.25
+- pierson_radius_gain=1.15
+- pierson_max_arc=1.35
+- pierson_min_arc=0.25
+- adaptive_theta=1.0
+- adaptive_k_f=0.25
+- adaptive_k_h=50.0
+- adaptive_cage_kp=1.1
+- adaptive_track_kp=1.0
+- adaptive_min_dist=0.45
+- adaptive_cage_margin=1.1
+- adaptive_cage_release_error=0.6
+- adaptive_max_u_dot=0.4
+- adaptive_damping=0.001
+- adaptive_f_tanh_gain=5.0
+- adaptive_jac_eps=0.0001
+
+Hybrid policy:
+- hybrid_drive_ckpt=models/ours/drive_skill_reference_residual_ppo.pt
+- hybrid_collect_ckpt=models/ours/collect_skill_reference_residual_ppo.pt
+- hybrid_no_outlier_mode=drive
+- hybrid_release_hold_steps=1
+
+HPG shepherding policy:
+- hpg_script=src/herding_hpg_shepherding_train.py
+- hpg_driver_ckpt=models/baselines/hpg_driver.pt
+- hpg_selector_ckpt=models/baselines/hpg_selector_main.pt
+- hpg_target_hold_steps=20
+- hpg_action_mode=vector
+- hpg_lr=0.0005
+- hpg_driver_entropy_coef=0.0
+- hpg_driver_init_log_std=-1.0
+- hpg_selector_entropy_coef=0.0
+
+Classifier direct router policy:
+- router_classifier_script=herding_role_classifier.py
+- router_classifier_run_dir=.
+- router_drive_ckpt=/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/models/drive_skill_v2.pt
+- router_collect_ckpt=/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/models/collect_skill_v2.pt
+- router_p_collect_threshold=0.5
+- router_max_collect_per_step=0
+- router_force_no_outlier_drive=False
+- mask_drive_outlier_inputs=True
+
+Classifier top-k target policy:
+- classifier_topk_role_encoder_kind=real_entity
+- classifier_topk_real_classifier_compat_mode=real_full
+- classifier_topk_real_classifier_latent_dim=192
+- classifier_topk_real_classifier_outlier_visibility_mode=learned_owner
+- classifier_topk_real_classifier_outlier_visibility_radius=0.0
+- classifier_topk_real_classifier_learned_visibility_ckpt=/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/models/assignment_head_v2.pt
+- classifier_topk_real_classifier_visibility_owner_ablation=none
+- classifier_topk_real_classifier_sort_visible_outliers_by_distance=True
+- classifier_topk_budget_mode=independent_owner_target
+- classifier_topk_p_collect_threshold=0.5
+- classifier_topk_p_collect_margin_threshold=0.0
+- classifier_topk_classifier_update_period=1
+- classifier_topk_role_decode=p_collect
+- classifier_topk_pca_decoder_ref_steps=180
+- classifier_topk_pca_decoder_stride=2
+- classifier_topk_gate_mode=none
+- classifier_topk_gate_threshold=0.5
+- classifier_topk_gate_collect_if=below
+- classifier_topk_gate_collect_p=0.5
+- classifier_topk_gate_lock_initial=False
+- classifier_topk_option_hold_steps=1
+- classifier_topk_classifier_shuffle=none
+- classifier_topk_dedup_keep=nearest
+- classifier_topk_hold_until_complete=True
+- classifier_topk_collect_once_after_complete=True
+- classifier_topk_collect_once_min_confidence=0.05
+- classifier_topk_collect_complete_dist=1.35
+- classifier_topk_max_lock_steps=90
+- classifier_topk_target_conditioned_collect=True
+- classifier_topk_noinfo_sample_ablation=False
+- classifier_topk_gate_scorer_ckpt=
+- classifier_topk_gate_feature_profile=full
+
+Joint learned router policy:
+- joint_router_script=herding_joint_router_train.py
+- joint_router_ckpt=router_runs/router_counterfactual_7.28-135p_changed_teacher_cycle_from123c_commitlockH20_h19CollectO23Exact96/models/joint_router_best_success.pt
+- joint_role_encoder_kind=legacy
+- real_classifier_ckpt=/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/models/real_behavior_classifier_v2.pt
+- real_classifier_compat_mode=auto
+- joint_eval_classifier_prior_coef=None
+- joint_eval_classifier_confidence_prior_coef=None
+- joint_eval_classifier_confidence_floor=None
+- joint_eval_rule_profile=
+- joint_eval_sticky_coef=None
+- joint_eval_router_energy_scale=None
+- joint_eval_option_hold_steps=None
+- joint_eval_multi_collect_penalty=None
+- joint_eval_all_collect_penalty=None
+- joint_eval_mixed_collect_bonus=None
+- joint_eval_mixed_collect_min_p_collect=None
+- joint_eval_classifier_prior_logit_scale=None
+- joint_eval_classifier_prior_collect_bias=None
+- joint_eval_target_conditioned_collect=None
+- joint_eval_mpc_router=None
+- joint_eval_mpc_horizon=None
+- joint_eval_mpc_h1_horizon=None
+- joint_eval_mpc_w_goal=None
+- joint_eval_mpc_w_outlier=None
+- joint_eval_mpc_w_spread=None
+- joint_eval_mpc_w_in_goal=None
+- joint_eval_mpc_terminal_bonus=None
+- joint_eval_mpc_switch_cost=None
+- joint_eval_mpc_collect_cost=None
+- joint_eval_mpc_late_collect_cost=None
+- joint_eval_mpc_late_goal_bonus=None
+- joint_eval_mpc_prior_bonus=None
+- joint_eval_mpc_hard_filters=None
+- diagnostic_success_within_500=enabled
+- router_vs_outmost_gap_csv=router_vs_outmost_gap.csv when both methods are present
+- classifier_causality_csv=classifier_causality.csv when matched ablations are present
+
+Video policy:
+- save_videos=False
+- save_all_videos=False
+- every_sheep=10
+- herders=1,2,3
+- outliers=0,1
+- video_case_specs=
+- frame_stride=1

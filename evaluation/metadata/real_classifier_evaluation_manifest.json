@@ -1,0 +1,7 @@
+{
+  "training_windows_source": "/home/im3group/yuhuan/Farming/collective-responses-of-flocking-sheep-to-herding-dog-main/trajectory_behavior_analysis/highlevel_real_only_bundle/clustering/balanced_highlevel_labeled_windows.csv",
+  "heldout_predictions_source": "/home/im3group/yuhuan/Farming/collective-responses-of-flocking-sheep-to-herding-dog-main/trajectory_behavior_analysis/highlevel_real_only_bundle/real_classifier/test_predictions.csv",
+  "training_windows": 1042,
+  "heldout_windows": 156,
+  "heldout_balanced_accuracy": 0.9871794871794872
+}

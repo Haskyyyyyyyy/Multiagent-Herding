@@ -1,0 +1,8 @@
+variant_key,variant_label,episodes,success_rate,success_within_500_rate,mean_steps,mean_final_outliers
+assignment_head_removed_all_visible,"No assignment
+head",3000,0.9226666666666666,0.578,495.908,0.349
+classifier_only_no_target_head,"Classifier only
+no target head",3000,0.9283333333333333,0.577,494.2103333333333,0.36866666666666664
+classifier_random_p05_committed,"No classifier
+random p=0.5",3000,0.7716666666666666,0.43866666666666665,596.4916666666667,0.6266666666666667
+full,Full,3000,0.922,0.5973333333333334,482.22333333333336,0.37266666666666665

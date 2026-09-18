@@ -1,0 +1,49 @@
+{
+  "version": "2.0",
+  "method_name": "Classifier-guided learned visibility router",
+  "short_name": "ours_v2",
+  "locked_date": "2026-08-28",
+  "policy_kind": "classifier_topk_target_policy",
+  "role_encoder_kind": "real_entity",
+  "real_classifier_compat_mode": "real_full",
+  "real_classifier_latent_dim": 192,
+  "outlier_visibility_mode": "learned_owner",
+  "budget_mode": "independent_owner_target",
+  "role_decode": "p_collect",
+  "p_collect_threshold": 0.5,
+  "classifier_update_period": 1,
+  "dedup_keep": "nearest",
+  "option_hold_steps": 1,
+  "hold_until_complete": true,
+  "collect_once_after_complete": true,
+  "collect_once_min_confidence": 0.05,
+  "collect_complete_dist": 1.35,
+  "max_lock_steps": 90,
+  "target_conditioned_collect": true,
+  "mask_drive_outlier_inputs": true,
+  "models": {
+    "drive_skill": "models/ours/drive_skill_v2.pt",
+    "collect_skill": "models/ours/collect_skill_v2.pt",
+    "real_behavior_classifier": "models/ours/real_behavior_classifier_v2.pt",
+    "assignment_head": "models/ours/assignment_head_v2.pt"
+  },
+  "paper_eval_protocol": {
+    "seed": 99150,
+    "herders": [1, 2, 3],
+    "flock_sizes": [10, 20, 30, 40, 50],
+    "outlier_groups": [0, 1, 2, 3],
+    "outlier_group_size_min": 1,
+    "outlier_group_size_max": 5,
+    "repeats_per_cell": 50,
+    "max_steps": 1000,
+    "arena_scale_power": 0.5,
+    "goal_scale_power": 0.6,
+    "sheep_dynamics_profile": "current"
+  },
+  "primary_classifier_ablation": {
+    "name": "classifier_random_p05_committed",
+    "classifier_shuffle": "zero_all",
+    "budget_mode": "independent_sample_owner_target",
+    "description": "Remove classifier latent/p_collect information by replacing pair scores with 0.5 while keeping the assignment head, skills, locking, and target execution protocol unchanged."
+  }
+}
