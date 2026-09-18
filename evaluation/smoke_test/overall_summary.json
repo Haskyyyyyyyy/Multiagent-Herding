@@ -1,0 +1,24 @@
+{
+  "methods": [
+    "classifier_topk_target_policy",
+    "hpg_shepherding_policy",
+    "outmost_push_rule",
+    "single_mixed_policy",
+    "strombom_rule"
+  ],
+  "num_rows": 5,
+  "overall_success_rate_by_method": {
+    "classifier_topk_target_policy": 1.0,
+    "hpg_shepherding_policy": 1.0,
+    "outmost_push_rule": 1.0,
+    "single_mixed_policy": 0.0,
+    "strombom_rule": 1.0
+  },
+  "overall_success_within_500_rate_by_method": {
+    "classifier_topk_target_policy": 0.0,
+    "hpg_shepherding_policy": 0.0,
+    "outmost_push_rule": 0.0,
+    "single_mixed_policy": 0.0,
+    "strombom_rule": 0.0
+  }
+}

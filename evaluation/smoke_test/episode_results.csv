@@ -1,0 +1,6 @@
+method,case_id,repeat_idx,episode_seed,num_herders,num_sheep,num_outliers,num_outlier_sheep,outlier_group_sizes,scale,arena_size,goal_radius,success,steps,drive_steps,collect_steps,switches,first_mode,final_goal_dist,final_max_radius,final_outlier_count,collect_ratio,video_path,dynamic_event_step,dynamic_injected_outliers,dynamic_first_collect_latency,dynamic_recovery_latency,success_within_500
+classifier_topk_target_policy,0,0,99150,2,20,1,3,3,1.0,15.0,3.0,True,781,690,91,2,drive,1.6370002031326294,1.5388206243515015,0,0.11651728553137004,,-1,0,-1,-1,False
+hpg_shepherding_policy,0,0,99150,2,20,1,3,3,1.0,15.0,3.0,True,794,794,0,0,drive,1.7702372074127197,2.2216689586639404,0,0.0,,-1,0,-1,-1,False
+outmost_push_rule,0,0,99150,2,20,1,3,3,1.0,15.0,3.0,True,722,0,722,0,outmost_push,0.35837990045547485,1.3528941869735718,1,1.0,,-1,0,-1,-1,False
+single_mixed_policy,0,0,99150,2,20,1,3,3,1.0,15.0,3.0,False,1000,28,972,0,mixed,9.760668754577637,2.5558226108551025,2,0.972,,-1,0,-1,-1,False
+strombom_rule,0,0,99150,2,20,1,3,3,1.0,15.0,3.0,True,579,214,365,1,collect,1.7118669748306274,1.57098388671875,0,0.6303972366148531,,-1,0,-1,-1,False

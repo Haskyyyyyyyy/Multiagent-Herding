@@ -1,0 +1,212 @@
+[
+  {
+    "name": "dynamics_current",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/dynamics_profiles/current/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/dynamics_current.log"
+  },
+  {
+    "name": "dynamics_mild_jitter",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/dynamics_profiles/mild_jitter/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/dynamics_mild_jitter.log"
+  },
+  {
+    "name": "dynamics_pressure_sensitive",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/dynamics_profiles/pressure_sensitive/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/dynamics_pressure_sensitive.log"
+  },
+  {
+    "name": "dynamics_jitter_pressure",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/dynamics_profiles/jitter_pressure/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/dynamics_jitter_pressure.log"
+  },
+  {
+    "name": "parameter_alert_minus20",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/parameter_perturbations/alert_minus20/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/parameter_alert_minus20.log"
+  },
+  {
+    "name": "parameter_alert_plus20",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/parameter_perturbations/alert_plus20/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/parameter_alert_plus20.log"
+  },
+  {
+    "name": "parameter_cohesion_minus20",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/parameter_perturbations/cohesion_minus20/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/parameter_cohesion_minus20.log"
+  },
+  {
+    "name": "parameter_cohesion_plus20",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/parameter_perturbations/cohesion_plus20/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/parameter_cohesion_plus20.log"
+  },
+  {
+    "name": "parameter_noise_minus20",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/parameter_perturbations/noise_minus20/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/parameter_noise_minus20.log"
+  },
+  {
+    "name": "parameter_noise_plus20",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/parameter_perturbations/noise_plus20/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/parameter_noise_plus20.log"
+  },
+  {
+    "name": "parameter_speed_minus20",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/parameter_perturbations/speed_minus20/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/parameter_speed_minus20.log"
+  },
+  {
+    "name": "parameter_speed_plus20",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/parameter_perturbations/speed_plus20/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/parameter_speed_plus20.log"
+  },
+  {
+    "name": "seed_offset_0",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/seed_stability/seed_offset_0/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/seed_offset_0.log"
+  },
+  {
+    "name": "seed_offset_1000000",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/seed_stability/seed_offset_1000000/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/seed_offset_1000000.log"
+  },
+  {
+    "name": "seed_offset_2000000",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/seed_stability/seed_offset_2000000/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/seed_offset_2000000.log"
+  },
+  {
+    "name": "scale_H1",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/scale_extrapolation/scale_H1/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/scale_H1.log"
+  },
+  {
+    "name": "scale_H2",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/scale_extrapolation/scale_H2/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/scale_H2.log"
+  },
+  {
+    "name": "scale_H3",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/scale_extrapolation/scale_H3/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/scale_H3.log"
+  },
+  {
+    "name": "robustness_current",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/robustness_r50/current/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/robustness_current.log"
+  },
+  {
+    "name": "robustness_mild_jitter",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/robustness_r50/mild_jitter/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/robustness_mild_jitter.log"
+  },
+  {
+    "name": "robustness_pressure_sensitive",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/robustness_r50/pressure_sensitive/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/robustness_pressure_sensitive.log"
+  },
+  {
+    "name": "robustness_jitter_pressure",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/robustness_r50/jitter_pressure/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/robustness_jitter_pressure.log"
+  },
+  {
+    "name": "robustness_alert_minus20",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/robustness_r50/alert_minus20/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/robustness_alert_minus20.log"
+  },
+  {
+    "name": "robustness_alert_plus20",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/robustness_r50/alert_plus20/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/robustness_alert_plus20.log"
+  },
+  {
+    "name": "robustness_cohesion_minus20",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/robustness_r50/cohesion_minus20/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/robustness_cohesion_minus20.log"
+  },
+  {
+    "name": "robustness_cohesion_plus20",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/robustness_r50/cohesion_plus20/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/robustness_cohesion_plus20.log"
+  },
+  {
+    "name": "robustness_noise_minus20",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/robustness_r50/noise_minus20/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/robustness_noise_minus20.log"
+  },
+  {
+    "name": "robustness_noise_plus20",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/robustness_r50/noise_plus20/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/robustness_noise_plus20.log"
+  },
+  {
+    "name": "robustness_speed_minus20",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/robustness_r50/speed_minus20/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/robustness_speed_minus20.log"
+  },
+  {
+    "name": "robustness_speed_plus20",
+    "status": "done",
+    "returncode": 0,
+    "result": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/robustness_r50/speed_plus20/episode_results.csv",
+    "log": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/logs/robustness_speed_plus20.log"
+  }
+]

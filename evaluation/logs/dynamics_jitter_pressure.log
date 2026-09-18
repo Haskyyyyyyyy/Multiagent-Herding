@@ -1,0 +1,11 @@
+/home/im3group/miniconda3/lib/python3.12/site-packages/torch/nn/modules/transformer.py:382: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[RealEntityRoleEncoder] loaded /home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/models/real_behavior_classifier_v2.pt | seq_len=16 real_latent=192 compat_out_dim=193 mode=real_full outlier_visibility_mode=learned_owner outlier_visibility_radius=0.0
+[classifier_topk_target_policy] 00100/00240 | H=2 S=20 O=0 success=1 steps=618 goal=2.11 out_res=0
+[classifier_topk_target_policy] 00200/00240 | H=3 S=20 O=1 success=0 steps=1000 goal=9.72 out_res=0
+[classifier_topk_target_policy] 00240/00240 | H=3 S=50 O=1 success=1 steps=299 goal=2.44 out_res=0
+
+Overall summary:
+  classifier_topk_target_policy: success=0.954, steps=413.2, goal=2.91, out_res=0.23
+
+Saved to: /home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/dynamics_profiles/jitter_pressure

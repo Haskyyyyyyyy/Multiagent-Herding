@@ -7,8 +7,6 @@ venv/
 !.env.example
 .DS_Store
 Thumbs.db
-evaluation/logs/
-evaluation/smoke_test/
 paper/
 *.tex
 *.bib

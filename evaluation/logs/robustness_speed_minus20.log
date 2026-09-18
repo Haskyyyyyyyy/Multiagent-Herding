@@ -1,0 +1,14 @@
+/home/im3group/miniconda3/lib/python3.12/site-packages/torch/nn/modules/transformer.py:382: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[RealEntityRoleEncoder] loaded /home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/models/real_behavior_classifier_v2.pt | seq_len=16 real_latent=192 compat_out_dim=193 mode=real_full outlier_visibility_mode=learned_owner outlier_visibility_radius=0.0
+[classifier_topk_target_policy] 00100/00600 | H=1 S=20 O=1 success=1 steps=541 goal=1.70 out_res=0
+[classifier_topk_target_policy] 00200/00600 | H=1 S=50 O=1 success=1 steps=423 goal=3.08 out_res=0
+[classifier_topk_target_policy] 00300/00600 | H=2 S=20 O=1 success=1 steps=225 goal=2.12 out_res=0
+[classifier_topk_target_policy] 00400/00600 | H=2 S=50 O=1 success=1 steps=506 goal=3.05 out_res=0
+[classifier_topk_target_policy] 00500/00600 | H=3 S=20 O=1 success=1 steps=244 goal=1.52 out_res=0
+[classifier_topk_target_policy] 00600/00600 | H=3 S=50 O=1 success=1 steps=404 goal=2.42 out_res=0
+
+Overall summary:
+  classifier_topk_target_policy: success=0.932, steps=436.8, goal=2.60, out_res=0.33
+
+Saved to: /home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/releases/dynamic_role_allocation_8.22/successful_design/version_2.0/evaluation/results/robustness_r50/speed_minus20
