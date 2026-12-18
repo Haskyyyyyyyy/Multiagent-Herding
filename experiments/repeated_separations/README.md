@@ -1,39 +1,54 @@
-# Repeated separation evaluation
+# 动态分离实验
 
-The fixed plan is in plan.md, and supplement.md documents the two additional controls. This package holds the full case manifest, episode and event records, analysis tables, plotting source, frozen source hashes and the replicable evaluation harness. The original V2 paper, weights and environment have not been changed.
+羊群在行进中多次分离时，学习式角色分配能否提高任务成功率？主实验比较了 1,440 个配对场景，每个场景运行 8 种策略，共 11,520 回合。所有策略共用 V2 的底层控制权重。
 
-## Reading the tables
+## 主要结果
 
-- results/overall.csv, cohorts.csv, schedule.csv, cells.csv, herders.csv list raw rates as fractions. steps includes failures at 1,000. multi counts episodes with two or more onsets of a team Collect phase. A new phase starts when any Herder executes Collect immediately after a step with no collecting Herder.
-- results/episodes.csv has one row per case and policy. The eight rows per case share the same initial state hash and random stream identifier per wave. results/events.csv records the actual sheep IDs, angles, distances, core size, early terminal cases and outcomes of each scheduled shock. Events that fail to place sheep remain in the primary analysis. No method can access the event times, IDs, or success labels as input.
-- results/paired.csv uses positive benefit for the first method. Success, stable recovery and outlier fraction differences are percentage points. Steps saved and recovery time saved are in simulation steps. waves=0 denotes all schedules. A and B are the separate signed effects. The 95% interval resamples matched scenarios within all design cells including cohort. McNemar p uses discordant episode outcomes. Paired random sign flips on the episode metric use 20,000 draws for secondary metrics of the Learn/Both and V2/Rule contrasts. Holm-adjusted p_holm4 only covers four schedules within one contrast and metric, so additional subgroups and metrics remain exploratory.
-- results/sensitivity.csv keeps scenarios in which both methods generated all requested groups (valid), or used all nominal distances (exact). The columns are differences in the same favorable direction as paired.csv. Such subsets are secondary, since feasibility can depend on previous actions.
-- By-wave averages in by_wave.csv count a 60-step interval immediately after injection. stable requires the last of all displaced IDs to be back in the core for five consecutive frames together. recovery is the first step of such a run, or 61 on timeout. If the final task is achieved the returned flock is treated as recovered, even if fewer than five frames remain. outfrac is the fraction of sheep outside the core averaged over that interval, with zeros after success. Each scenario is weighted equally in the overall averages. The suffix _later averages waves 2 onward within each scenario.
-- results/exposure.csv lists realized events. The same ranking of sheep IDs and candidate directions is applied to the current core of each policy. Different trajectories can produce different legal destinations or displaced IDs. Distances of 4.5 and 6 m can increase in 0.5 m increments, up to 2.5 m extra, if the preferred radius is infeasible. A new pair is kept clear of the arena edge, existing sheep and Herders. This is an instantaneous position perturbation with velocity reset. No sheep are added, and no policy history resets. The intervention does not model the natural onset of a separation. Agents continue if they reach the goal before the final wave. The first simultaneous arrival after the last injection terminates the trial.
+| 收集机制 | 学习分配与切换 | 最近分配与规则切换 | 成功率差（95% 置信区间） |
+| --- | ---: | ---: | ---: |
+| 允许重复收集 | 77.43% | 71.74% | +5.69 个百分点（3.06 至 8.40） |
+| 原版 V2 限制 | 89.17% | 87.85% | +1.32 个百分点（−0.63 至 3.26） |
 
-## Policy codes
+允许重复收集时，学习策略比对应的几何规则平均少用 45.8 步。保留原版限制时，两者的成功率差异未达到统计显著（p = 0.222）。仅驱赶的对照组成功率为 89.03%。学习策略的优势限于允许重复收集的这组配对比较。
 
-| Code | Owner | Behavior decision | Re-entry |
-|---|---|---|---|
-| V2 | learned | temporal classifier | original one-stage gate |
-| Rule | nearest Herder per group | assigned group present | original one-stage gate |
-| Learn | learned | temporal classifier | enabled |
-| Nearest | nearest | temporal classifier | enabled |
-| Threshold | learned | assigned group present | enabled |
-| Both | nearest | assigned group present | enabled |
-| Persist | nearest | assigned for five consecutive states | enabled |
-| Drive | unused | Drive only | no Collect |
+![重复分离条件下的成功率、步数与归群率差异](dynamic_effects.png)
 
-The original flag can disable another collection phase after a completed or timed-out option when classifier confidence passes the V2 threshold. The repeat variants turn only this flag off relative to their matched one-stage implementation. Collection locks and all low-level weights stay fixed. Each comparison is between policies at the same setting unless explicitly labeled as a cross-setting diagnostic. The geometric rules use the learned continuous skills.
+[策略汇总](results/overall.csv) · [配对比较](results/paired.csv) · [逐回合结果](results/episodes.csv) · [逐事件记录](results/events.csv)
 
-## Reproduction
+## 场景与策略
 
-See the [experiment commands](../README.md). The no-intervention comparison is in `audit.csv`.
+主实验使用 2 或 3 台机器人、20、30 或 50 只羊。初始时不指定离群小组，每回合施加 3 或 5 次分离扰动。每次将主群中的 2 只羊移成一组，或将 4 只羊移成两组，同时重置其速度。最后一次扰动后，全部羊同时进入目标区域即成功。失败回合按 1,000 步计。
 
-## Independent confirmation and transfer
+分离事件由仿真程序触发，策略无法提前获知时刻和目标。配对场景共用初始状态、候选羊的排序和方向序列。不同策略可能使可移动的羊和位置发生变化。若预定位置不可行，程序按 0.5 米递增尝试，最多增加 2.5 米。未能完成分离的场景仍计入主分析。
 
-`confirmation.md` describes a follow-up designed after the main analysis. In `confirm`, each of 480 new seeds is used twice within arm, matching the initial state and ranking across one compact group of four and two separated pairs, with 6 m nominal displacement. The first center is sampled by the same search in both conditions. The second center is separate for two pairs. The group of four forms a square with 0.56 m sides. No matching of exact coordinates is assumed across divergent trajectories.
+| 代码 | 责任分配 | 何时请求收集 | 允许再次收集 |
+| --- | --- | --- | --- |
+| V2 | 学习分配 | 时序分类器 | 依原版限制 |
+| Rule | 就近分配 | 有分配目标 | 依原版限制 |
+| Learn | 学习分配 | 时序分类器 | 是 |
+| Both | 就近分配 | 有分配目标 | 是 |
+| Nearest | 就近分配 | 时序分类器 | 是 |
+| Threshold | 学习分配 | 有分配目标 | 是 |
+| Persist | 就近分配 | 连续 5 帧有目标 | 是 |
+| Drive | 无 | 仅驱赶 | 否 |
 
-`initial.md` describes the separate transfer check for 432 original paper scenes with initial groups. The detailed records here retain the original paper case_id. `results/initial_static.csv` matches their historical outcomes with those recorded under continuing intervention. These episodes must not be pooled with the two main cohorts to claim an independent replication. Data tables prefixed confirm_ and initial_ cover the respective follow-ups. In confirm_pairs, the two_minus_one row is the paired interaction in percentage points, not the raw success of any particular policy. Holm adjustment across the two topology-specific tests is given separately. Subsequent case evaluations share the same five arms in both follow-ups.
+原版收集动作完成或超时后，若分类器置信度达到阈值，本回合将不再启动收集。重复收集版本关闭该限制，保留 90 步动作锁定上限。详见[主实验方案](plan.md)和[附加对照](supplement.md)。
 
-`usage_differences.csv` uses raw Learn minus Both means rather than the benefit coding of paired.csv. A negative sign means a lower rate or count under learned decisions. `auxiliary_success.csv` covers the exploratory single-swap and five-state controls with Holm adjustment across three comparisons. The archive includes case seeds, episode summaries and intervention records. It excludes raw motion tracks. All runs are simulations.
+## 指标与统计
+
+- [配对比较](results/paired.csv)中，`benefit` 为正表示第一种方法表现更好。成功率、稳定归群率和离群比例的差以百分点计，步数差以仿真步计。`waves=0` 表示合并所有扰动安排，`A` 和 `B` 是两批独立种子的结果。
+- [逐次扰动统计](results/by_wave.csv)从每次扰动开始观察 60 步。被移动的羊全部连续 5 帧回到主群即为稳定归群，记录这段时间的起始步，超时记为 61。任务提前完成则视为已归群，之后的离群比例记为零。`_later` 只统计第二次及后续扰动。
+- 成功率使用配对 McNemar 精确检验。95% 置信区间在各配置和种子批次内按场景配对重采样。`p_holm4` 校正同一指标、同一对策略下的四种扰动安排。[敏感性分析](results/sensitivity.csv)另列双方都成功分离或都达到预定距离的场景。
+
+## 两组后续实验
+
+- [独立验证](confirmation.md)使用 480 个新种子，固定移动 4 只羊和 6 米标称距离，比较单组 4 只与两组各 2 只。每个种子在两种条件下复用，5 种策略共 4,800 回合。[结果表](results/confirm_pairs.csv)中的 `two_minus_one` 表示两种分组方式下配对收益之差。
+- [迁移实验](initial.md)复用原论文中已有离群小组的 432 个场景，5 种策略共 2,160 回合。[动态结果](results/initial_pairs.csv)与[静态对照](results/initial_static.csv)单独报告。
+
+## 复现
+
+在仓库根目录按[环境说明](../../README.md)安装依赖。运行以下命令可重建三组实验，结果写入 `runs/` 下的新目录。
+
+```bash
+WORKERS=4 bash experiments/run.sh dynamic
+```

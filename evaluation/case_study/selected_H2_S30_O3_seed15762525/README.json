@@ -1,5 +1,5 @@
 {
-  "purpose": "Qualitative matched case study only; aggregate r50 evaluation remains the quantitative evidence.",
+  "purpose": "该案例用于展示五种方法的行为差异。整体表现见每种方法 3,000 个回合的主实验。",
   "case": {
     "case_id": 0,
     "repeat_idx": 0,
@@ -11,17 +11,17 @@
     "num_outlier_groups": 3,
     "outlier_group_sizes": "2,3,3"
   },
-  "protocol": "All five methods were replayed from the same reset seed and current-dynamics configuration.",
+  "protocol": "五种方法采用相同的初始随机种子和羊群动力学参数。",
   "accepted_method": {
-    "drive": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/successful design/dynamic_role_owner_target_accept_8.21/models/drive_ck11370.pt",
-    "collect": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/successful design/dynamic_role_owner_target_accept_8.21/models/checkpoint_960.pt",
-    "classifier": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/successful design/dynamic_role_owner_target_accept_8.21/models/real_classifier.pt",
-    "visibility_head": "/home/im3group/yuhuan/Farming/multi-agent-RL-herding-main/mappo/herding_design_lab/successful design/dynamic_role_owner_target_accept_8.21/models/best_visibility_assignment_net.pt",
+    "drive": "drive_ck11370.pt",
+    "collect": "checkpoint_960.pt",
+    "classifier": "real_classifier.pt",
+    "visibility_head": "best_visibility_assignment_net.pt",
     "p_collect_threshold": 0.5,
     "budget_mode": "independent_owner_target",
     "hold_until_collect_complete": true
   },
-  "trajectory_processing": "Raw simulator positions at every environment step; no smoothing, interpolation, or resampling.",
+  "trajectory_processing": "记录模拟器每一步的原始位置，未做平滑、插值或重采样。",
   "ours_role_runs": [
     {
       "start_step": 0,
@@ -44,7 +44,7 @@
       "roles": "DD"
     }
   ],
-  "role_key": "Each two-character string is ordered by Herder index; C=Collect and D=Drive.",
+  "role_key": "两个字符按机器人编号排列。C 表示收集，D 表示驱赶。",
   "results": [
     {
       "method": "classifier_topk_target_policy",

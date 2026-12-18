@@ -418,24 +418,24 @@ def main() -> None:
     traces.to_csv(OUT / "trajectory_points.csv", index=False)
     summary.to_csv(OUT / "case_study_summary.csv", index=False)
     manifest = {
-        "purpose": "Qualitative matched case study only; aggregate r50 evaluation remains the quantitative evidence.",
+        "purpose": "该案例用于展示五种方法的行为差异。整体表现见每种方法 3,000 个回合的主实验。",
         "case": CASE,
-        "protocol": "All five methods were replayed from the same reset seed and current-dynamics configuration.",
+        "protocol": "五种方法采用相同的初始随机种子和羊群动力学参数。",
         "accepted_method": {
-            "drive": str(DRIVE),
-            "collect": str(COLLECT),
-            "classifier": str(CLASSIFIER),
-            "visibility_head": str(HEAD),
+            "drive": DRIVE.name,
+            "collect": COLLECT.name,
+            "classifier": CLASSIFIER.name,
+            "visibility_head": HEAD.name,
             "p_collect_threshold": 0.5,
             "budget_mode": "independent_owner_target",
             "hold_until_collect_complete": True,
         },
-        "trajectory_processing": "Raw simulator positions at every environment step; no smoothing, interpolation, or resampling.",
+        "trajectory_processing": "记录模拟器每一步的原始位置，未做平滑、插值或重采样。",
         "ours_role_runs": summarize_ours_roles(traces),
-        "role_key": "Each two-character string is ordered by Herder index; C=Collect and D=Drive.",
+        "role_key": "两个字符按机器人编号排列。C 表示收集，D 表示驱赶。",
         "results": results,
     }
-    (OUT / "README.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    (OUT / "README.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
     plot_case_study(traces, summary)
     print(f"Wrote matched case study to {OUT}")
 

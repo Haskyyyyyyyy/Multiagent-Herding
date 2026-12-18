@@ -1,54 +1,50 @@
-# Additional experiments with the locked V2 policies
+# 补充实验
 
-The two studies use the original V2 simulator. Their episode counts and success rates are separate from the published main grid. The [original V2 entry points](../README.md#run) still use the same policy, model weights and settings.
+这里分别报告分类器泛化、静态场景对照、短预算训练和动态分离实验。各项实验使用不同的样本或任务条件，结果分别统计。
 
-## Inspect the archived results
+## 查看结果
 
-| Study | Records | Main files |
-| --- | ---: | --- |
-| Session-held-out classification | 12 sessions, four inputs, three seeds, 144 fits | [Per-seed scores](supplementary/results/cv_seed.csv), [fold membership](supplementary/results/cv_split.csv), [window overlap](supplementary/frozen_windows.csv) |
-| Frozen policy controls | 39,600 episodes across two numerical environments and a new seed set | [Paired results](supplementary/results/compatible_summary.csv), [original replay](supplementary/results/compatible_reproduction.csv) |
-| Short-budget Drive training | 21,600 evaluation episodes | [First stage](supplementary/results/early_summary.csv), [mixed difficulty](supplementary/results/mixed_summary.csv) |
-| Repeated separations | 11,520 primary episodes, 4,800 confirmation episodes, 2,160 transfer episodes | [Policy definitions](repeated_separations/README.md), [paired effects](repeated_separations/results/paired.csv), [confirmation](repeated_separations/results/confirm_pairs.csv), [transfer](repeated_separations/results/initial_pairs.csv) |
+| 实验 | 规模 | 数据 |
+| --- | --- | --- |
+| 跨场次行为分类 | 12 场 × 4 种输入 × 3 个种子 | [分数](supplementary/results/cv_seed.csv) · [划分](supplementary/results/cv_split.csv) · [窗口重叠](supplementary/frozen_windows.csv) |
+| 固定权重对照 | 39,600 回合 | [配对结果](supplementary/results/compatible_summary.csv) · [历史记录核对](supplementary/results/compatible_reproduction.csv) |
+| Drive 示范对照 | 21,600 个评测回合 | [初级课程](supplementary/results/early_summary.csv) · [混合难度](supplementary/results/mixed_summary.csv) · [训练进度](supplementary/results/training_checkpoints.csv) |
+| 持续发生分离事件 | 18,480 回合 | [实验设计与结论](repeated_separations/README.md) · [配对差异](repeated_separations/results/paired.csv) |
 
-For a read-only check of the tables from the repository root, use Python 3.12 with NumPy, pandas and SciPy. This checks the held-out splits, recorded predictions, matched outcomes, event counts and paired effects. No external trajectories or GPU are needed.
+## 复现命令
+
+在仓库根目录运行。只核验已有记录时，安装 NumPy、pandas 和 SciPy 即可。运行仿真请先按[首页](../README.md)配置 Linux 和 Python 3.12 环境。
 
 ```bash
-python -m pip install numpy==1.26.2 pandas==2.3.0 scipy==1.15.1
 bash experiments/run.sh verify
-```
-
-## Run new simulations
-
-Use Linux, Bash and a fresh Python 3.12 environment. The original CPU evaluation used Python 3.12.8, PyTorch 2.7.0, Gymnasium 1.0.0, NumPy 1.26.2, pandas 2.3.0, SciPy 1.15.1 and Matplotlib 3.10.3. The workers use the multiprocessing fork context. Keep assertions enabled.
-
-```bash
-python -m pip install -r src/requirements-lite.txt torch==2.7.0 gymnasium==1.0.0 numpy==1.26.2 pandas==2.3.0 scipy==1.15.1 matplotlib==3.10.3
 WORKERS=4 bash experiments/run.sh smoke
-```
-
-The smoke check compares 48 unperturbed episodes with the archived reference, then runs two five-wave episodes and four static controls. Choose either longer evaluation independently. Each invocation prints a fresh directory under `runs/` and leaves the archived data untouched.
-
-```bash
 WORKERS=4 bash experiments/run.sh paired
 WORKERS=4 bash experiments/run.sh dynamic
 ```
 
-- `paired` scores six frozen policies on 3,000 matched scenarios each. It compares the original model and the historical ablation with 6,000 archived episodes.
-- `dynamic` runs the [primary protocol](repeated_separations/plan.md), [diagnostic controls](repeated_separations/supplement.md), [confirmation](repeated_separations/confirmation.md) and [transfer](repeated_separations/initial.md). It regenerates episode and event tables and the paired effects plot. The controls use the same learned low-level skills. The schedules inject position perturbations in simulation. They do not model physical forces.
+- `verify` 检查场次划分、逐回合结果、分离事件和配对统计，无需 GPU。
+- `smoke` 对照 48 个无扰动回合，再运行两个五次分离场景和四个静态对照回合。
+- `paired` 让六种策略分别评测 3,000 个场景。原版和原消融合计 6,000 个回合可与历史记录逐项核对。
+- `dynamic` 运行重复分离、独立验证和迁移实验，生成逐回合记录、逐事件记录和配对效果图。
 
-![Paired effects under repeated separation](repeated_separations/dynamic_effects.png)
+各命令可独立运行。仿真结果写入 `runs/` 下的新目录。默认使用 4 个并行进程，运行时请保留 Python 断言。
 
-Across 1,440 matched primary scenarios with repeated collection enabled, learned ownership and switching achieved 77.43% success against 71.74% for nearest ownership and a presence rule. The paired difference was 5.69 percentage points (95% bootstrap interval 3.06 to 8.40). With the original collection gate, V2 reached 89.17% and its geometric counterpart reached 87.85% (paired p = 0.222). Drive alone reached 89.03%. The measured gain applies to the two re-entry policies. Keep the separate follow-ups and the original static comparison distinct.
+## 如何解读数据
 
-## Training and additional controls
+**分类器。** 每折留出一个完整场次测试，训练、验证、测试场次互不重叠。原平衡子集（`subset`）的平均平衡准确率为 73.10%，全部高置信窗口（`tokens`）为 72.84%。`nogoal` 屏蔽目标代理，`backward` 还将速度改为后向差分。原始窗口分类结果及重叠情况见[训练说明](../training/README.md)。
 
-The complete `additional` run needs an external trajectory project with SHOAL and Ovis data, the original balanced labels, the target-conditioned encoder and the Drive sample CSV. The repository includes derived window indices and predictions. It excludes the raw trajectories and external encoder. Use absolute paths. The required project files include
+**静态场景。** `full` 是 V2，`all` 仅改变分类器可见范围，`near` 将离群小组交给最近的机器人，`geom` 根据有无分配目标切换角色，`both` 同时使用两条几何规则。`legacy` 同时改变可见范围和目标选择。汇总表中 `H=0` 表示合并所有机器人数量，`saved` 为正表示 V2 更快。V2 和 `both` 的成功率分别为 92.20% 和 93.17%（配对检验 p = 0.059）。
+
+**短预算训练。** 每组使用 3 个训练种子，比较真实动作、重新标注的真实观测、仿真专家示范和随机初始化。训练 262,144 步时，仿真专家组在两套课程中成功率最高。V2 的 Drive 最终权重训练了 45,790,272 步，短预算结果仅反映早期迁移。
+
+## 完整补充训练
+
+需另外准备 SHOAL 和 Ovis 原始轨迹、Drive 示范样本及外部项目依赖。`TRAJECTORY_ROOT` 下应包含以下文件。
 
 - `trajectory_behavior_analysis/highlevel_real_only_bundle/clustering/balanced_highlevel_labeled_windows.csv`
 - `real_imitation_skills/target_conditioned_imitation.py`
 
-The training environment used PyTorch 2.7.0 with CUDA 12.8 and NumPy 2.5.4. It needs the classifier and external project's dependencies. Set `PYTHON_126` to a separate interpreter with the frozen evaluation dependencies above. Different NumPy versions can change trajectories even with the same seeds. The two sets of archived results use separate prefixes.
+同一随机种子在不同 NumPy 版本下可能生成不同轨迹。训练环境使用 PyTorch 2.7.0、CUDA 12.8 和 NumPy 2.5.4，对应 `current`、`fresh` 和 `mixed`。复现历史结果的环境使用 NumPy 1.26.2，对应 `compatible` 和 `early`。
 
 ```bash
 export TRAJECTORY_ROOT=/absolute/path/to/trajectory-project
@@ -58,12 +54,4 @@ export PYTHON_126=/absolute/path/to/evaluation-env/bin/python
 GPU=0 WORKERS=4 TRAIN_JOBS=1 bash experiments/run.sh additional
 ```
 
-This command runs the original window audit, session-held-out fits, paired controls, short-budget training and verification. Each PPO training job uses eight simulation environments. `TRAIN_JOBS` limits concurrent training jobs. The training logs and weights stay in the new run directory. Floating-point and GPU differences may affect training.
-
-### Reading the supplementary tables
-
-- `tokens` uses all 2,482 high-confidence windows. `subset` restricts the evaluation to the original 1,042 balanced windows. `nogoal` masks the goal proxy. `backward` also uses backward velocity differences. Each test session is disjoint from both training and validation. The original random split had 154/156 correct predictions, but 151 test windows overlapped a training window in time and 135 shared sampled frames. Held-out balanced accuracy averaged 73.10% on the subset and 72.84% on all windows.
-- `compatible` uses NumPy 1.26.2. `current` and `fresh` use 2.5.4. `full` is V2. `all` changes classifier visibility alone. `near` assigns to the nearest Herder. `geom` switches on group presence. `both` combines nearest ownership with geometric switching. `legacy` changes visibility and target selection together. H = 0 pools all team sizes. Positive saved steps favor V2. On the static grid, V2 reached 92.20% and `both` reached 93.17% (paired p = 0.059).
-- `early` and `mixed` compare real actions, relabeled real observations, simulated demonstrations and random initialization across three training seeds. At 262,144 transitions the simulated expert had the highest success under both protocols. The study covers early transfer only. The original V2 Drive checkpoint used 45,790,272 transitions.
-
-The [input hashes](supplementary/results/input_hashes.csv) identify the experiment inputs, including external and intermediate files. The [training hashes](supplementary/results/trained_checksums.csv) identify checkpoints from those runs. The repository-wide [checksums](../CHECKSUMS.sha256) cover the distributed files.
+`additional` 依次执行窗口核查、跨场次训练、静态对照、短预算训练及结果验证。每个 PPO 任务启动 8 个仿真环境，`TRAIN_JOBS` 控制并行训练任务数。硬件和浮点运算差异可能影响训练结果。

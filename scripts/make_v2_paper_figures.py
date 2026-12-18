@@ -411,12 +411,35 @@ def copy_static_assets() -> None:
                 shutil.copy2(src, target)
 
 
+def plot_diagnostics(output: Path) -> None:
+    """Rebuild per-run plots from the archived episodes without running a policy."""
+    sys.path.insert(0, str(PKG / "src"))
+    from herding_classifier_router_eval import save_pairwise_comparison, save_plots
+
+    results = PKG / "evaluation" / "results"
+    # Aggregated tables without a pairwise comparison combine different runs.
+    for table in sorted(results.rglob("pairwise_win_rate.csv")):
+        relative = table.parent.relative_to(results)
+        folder = output / relative
+        folder.mkdir(parents=True, exist_ok=True)
+        episodes = pd.read_csv(table.with_name("episode_results.csv"))
+        save_pairwise_comparison(episodes, str(folder))
+        save_plots(episodes, str(folder))
+        print(f"Plotted {relative}", flush=True)
+
+
 def main() -> None:
     global DATA, FIG
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=PKG / "runs" / "v2_figures",
                         help="Directory for generated tables and figures")
-    output = parser.parse_args().output.resolve()
+    parser.add_argument("--diagnostics", action="store_true",
+                        help="Regenerate diagnostic plots from per-run episode tables")
+    args = parser.parse_args()
+    output = args.output.resolve()
+    if args.diagnostics:
+        plot_diagnostics(output / "diagnostics")
+        return
     DATA, FIG = output / "data", output / "figures"
     configure()
     DATA.mkdir(parents=True, exist_ok=True)

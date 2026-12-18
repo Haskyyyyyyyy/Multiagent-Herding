@@ -17,3 +17,10 @@ paper/
 
 # Local simulation and plotting outputs
 /runs/
+/STATUS.md
+/evaluation/logs/
+/evaluation/smoke_test/
+/evaluation/v2_*_manifest.json
+/evaluation/results/**/plots/
+/evaluation/results/**/pairwise_win_rate.png
+/training/assignment_head/output/

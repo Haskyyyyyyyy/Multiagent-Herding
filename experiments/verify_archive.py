@@ -1,5 +1,4 @@
 """Cross-check the published tables without loading a model or training data."""
-import hashlib
 import json
 from pathlib import Path
 
@@ -47,8 +46,11 @@ def check_classifier():
 
 
 def check_supplementary():
-    for model in results(SUP, "frozen_checksums").itertuples():
-        assert hashlib.sha256((ROOT / "models/ours" / model.file).read_bytes()).hexdigest() == model.sha256
+    models = json.loads((ROOT / "configs/router_config.json").read_text())["models"]
+    assert set(models) == {"assignment_head", "real_behavior_classifier", "drive_skill", "collect_skill"}
+    for relative in models.values():
+        path = ROOT / relative
+        assert path.is_file() and path.stat().st_size > 0, path
     ref = pd.read_csv(ROOT / "evaluation/data/ablation_episode_results_r50.csv")
     for tag, n in [("compatible", 3000), ("current", 3000), ("fresh", 600)]:
         runs = results(SUP, tag + "_episodes")

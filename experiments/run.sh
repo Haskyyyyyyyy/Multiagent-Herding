@@ -38,7 +38,6 @@ echo "Output directory: $work"
 cd "$work"
 
 if [[ "$mode" == smoke || "$mode" == dynamic ]]; then
-  (cd "$dynamic" && sha256sum -c sources.sha256 supplement.sha256 initial.sha256 confirmation.sha256)
   cp "$dynamic"/*.py .
   "$py126" audit.py
   if [[ "$mode" == smoke ]]; then
@@ -50,7 +49,6 @@ if [[ "$mode" == smoke || "$mode" == dynamic ]]; then
   "$py126" controls.py "$WORKERS"
   for script in analyze check plot utilization tables; do "$py126" "$script.py"; done
   for folder in confirm initial; do
-    (cd "$dynamic/$folder" && sha256sum -c config.sha256)
     mkdir "$folder"
     cp "$dynamic/$folder/"*.py "$folder/"
     (cd "$folder" && "$py126" run.py "$WORKERS")

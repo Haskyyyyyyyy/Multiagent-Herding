@@ -1,6 +1,0 @@
-,classifier_topk_target_policy,hpg_shepherding_policy,outmost_push_rule,single_mixed_policy,strombom_rule
-classifier_topk_target_policy,0.5,1.0,1.0,1.0,1.0
-hpg_shepherding_policy,0.0,0.5,1.0,1.0,0.0
-outmost_push_rule,0.0,0.0,0.5,1.0,0.0
-single_mixed_policy,0.0,0.0,0.0,0.5,0.0
-strombom_rule,0.0,1.0,1.0,1.0,0.5
