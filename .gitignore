@@ -14,3 +14,6 @@ paper/
 *.bbl
 *.blg
 *.synctex.gz
+
+# Local simulation and plotting outputs
+/runs/

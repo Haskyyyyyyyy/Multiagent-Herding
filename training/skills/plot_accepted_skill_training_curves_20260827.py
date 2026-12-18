@@ -28,6 +28,7 @@ from plot_config import (  # noqa: E402
     set_ylabel,
     setup_matplotlib,
 )
+from paper_style import BLUE, BLUE_MUTED, GRAY, ORANGE, ORANGE_MUTED, configure as configure_style  # noqa: E402
 
 
 LINE_RE = re.compile(
@@ -41,35 +42,35 @@ DRIVE_STAGES = [
         "no_ref_targetbc_endpoint_drive_fast_20260826.log",
         0,
         11_943_296,
-        PlotConfig.COLOR_SECONDARY,
+        BLUE_MUTED,
     ),
     (
         "fullrandom",
         "no_ref_targetbc_endpoint_drive_fullrandom_cont_20260826.log",
         11_943_296,
         23_507_840,
-        PlotConfig.COLOR_PRIMARY,
+        BLUE,
     ),
     (
         "H2 focus",
         "no_ref_targetbc_endpoint_drive_h2_focus_cont_20260826.log",
         23_507_840,
         34_272_768,
-        PlotConfig.COLOR_ACCENT,
+        ORANGE_MUTED,
     ),
     (
         "H2/S40 heavy",
         "no_ref_targetbc_endpoint_drive_h2_s40_heavy_cont2_20260826.log",
         34_272_768,
         44_928_192,
-        PlotConfig.COLOR_WARNING,
+        ORANGE,
     ),
     (
         "final repair",
         "no_ref_targetbc_endpoint_drive_final_repair_cont_20260827.log",
         44_928_192,
         45_790_272,
-        PlotConfig.COLOR_PURPLE,
+        GRAY,
     ),
 ]
 
@@ -117,7 +118,7 @@ def write_drive_csv(rows: list[dict[str, float | int | str]]) -> None:
 
 
 def plot_drive_ppo(rows: list[dict[str, float | int | str]]) -> list[str]:
-    setup_matplotlib()
+    configure_style(font_size=8.0)
     fig, ax = plt.subplots(figsize=(PlotConfig.FIG_WIDTH * 1.9, PlotConfig.FIG_HEIGHT * 1.25))
     apply_axis_style(ax)
 
@@ -165,8 +166,8 @@ def plot_bc_heading() -> list[str]:
     setup_matplotlib()
     fig, axes = plt.subplots(1, 2, figsize=(PlotConfig.FIG_WIDTH * 3.35, PlotConfig.FIG_HEIGHT * 1.15), sharey=True)
     panels = [
-        (axes[0], drive, "Drive BC", PlotConfig.COLOR_PRIMARY),
-        (axes[1], collect, "Collect BC", PlotConfig.COLOR_ACCENT),
+        (axes[0], drive, "Drive BC", BLUE),
+        (axes[1], collect, "Collect BC", ORANGE),
     ]
     for ax, df, label, color in panels:
         apply_axis_style(ax)

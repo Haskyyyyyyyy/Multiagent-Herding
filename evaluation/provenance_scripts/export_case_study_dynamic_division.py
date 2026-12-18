@@ -30,12 +30,14 @@ import pandas as pd
 
 LAB = Path(__file__).resolve().parents[3]
 OUT = LAB / "experiments" / "paper_final_new_head_8.22" / "case_study_dynamic_division" / "selected_H2_S30_O3_seed15762525"
-SKILL = Path("/home/im3group/.codex/skills/blue-green-plot/scripts")
-FONT = Path("/home/im3group/.local/share/fonts/Arial.ttf")
-sys.path.insert(0, str(SKILL))
+STYLE_DIR = Path(__file__).resolve().parents[1] / "../scripts/paper_plot_style"
+STYLE_DIR = STYLE_DIR.resolve()
+FONT = Path.home() / ".local/share/fonts/Arial.ttf"
+sys.path.insert(0, str(STYLE_DIR))
 sys.path.insert(0, str(LAB))
 
 from plot_config import PlotConfig, apply_axis_style, save_figure, setup_matplotlib  # noqa: E402
+from paper_style import BLUE, BLUE_MUTED, GRAY, GRAY_LIGHT, INK, ORANGE_MUTED, RED, configure as configure_style  # noqa: E402
 import herding_classifier_router_eval as ev  # noqa: E402
 
 
@@ -57,56 +59,25 @@ COLLECT = MODEL / "checkpoint_960.pt"
 CLASSIFIER = MODEL / "real_classifier.pt"
 HEAD = MODEL / "best_visibility_assignment_net.pt"
 
-INK = "#1F252C"
 SHEEP_EARLY = "#E4E9ED"
 SHEEP_LATE = "#758692"
 CORE_EARLY = "#D3DCE2"
 CORE_LATE = "#5B6974"
-DRIVE_BLUE = "#27699F"
-COLLECT_ORANGE = "#D66F1E"
-HPG_GREEN = "#2A9D78"
-OUTMOST_PURPLE = "#8064A2"
-MIXED_ORANGE = "#D9862E"
-STROMBOM_GRAY = "#555C63"
-BASELINE_HERDER = "#9B3A36"
+DRIVE_BLUE = BLUE
+COLLECT_ORANGE = "#E8832A"
+BASELINE_HERDER = RED
 
 METHODS = [
     ("classifier_topk_target_policy", "Ours", DRIVE_BLUE),
-    ("hpg_shepherding_policy", "HPG", HPG_GREEN),
-    ("outmost_push_rule", "Outmost Push", OUTMOST_PURPLE),
-    ("single_mixed_policy", "Single Mixed PPO", MIXED_ORANGE),
-    ("strombom_rule", "Strombom Rule", STROMBOM_GRAY),
+    ("hpg_shepherding_policy", "HPG", BLUE_MUTED),
+    ("outmost_push_rule", "Outmost Push", GRAY_LIGHT),
+    ("single_mixed_policy", "Single Mixed PPO", ORANGE_MUTED),
+    ("strombom_rule", "Strombom Rule", GRAY),
 ]
 
 
 def configure() -> None:
-    if not FONT.exists():
-        raise FileNotFoundError(f"Arial font is required at {FONT}")
-    font_manager.fontManager.addfont(str(FONT))
-    setup_matplotlib()
-    plt.rcParams.update({
-        "font.family": "sans-serif",
-        "font.sans-serif": ["Arial"],
-        "font.size": 8.0,
-        "axes.titlesize": 8.8,
-        "axes.titleweight": "normal",
-        "axes.labelsize": 8.0,
-        "xtick.labelsize": 7.0,
-        "ytick.labelsize": 7.0,
-        "legend.fontsize": 7.2,
-        "axes.linewidth": 0.7,
-        "axes.edgecolor": INK,
-        "axes.labelcolor": INK,
-        "xtick.color": INK,
-        "ytick.color": INK,
-        "figure.facecolor": "white",
-        "axes.facecolor": "white",
-        "savefig.facecolor": "white",
-        "pdf.fonttype": 42,
-        "ps.fonttype": 42,
-        "svg.fonttype": "none",
-    })
-    PlotConfig.OUTPUT_DPI = 600
+    configure_style(font_size=8.0)
 
 
 def eval_args() -> SimpleNamespace:

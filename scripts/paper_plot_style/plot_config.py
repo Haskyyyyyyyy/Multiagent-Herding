@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared matplotlib style settings for compact blue-green scientific plots."""
+"""Shared matplotlib style settings for compact blue-orange scientific plots."""
 
 from pathlib import Path
 
@@ -39,18 +39,19 @@ class PlotConfig:
     TICK_LENGTH_MINOR = 1.5
     TICK_WIDTH = MINOR_LINE_WIDTH
 
-    # Blue-green palette with warm accents for warnings or highlights.
-    DEFAULT_PALETTE = "blue-green"
+    # Blue-orange palette with neutral gray secondary methods.
+    DEFAULT_PALETTE = "blue-orange"
     COLORS = {
         "Primary": "#367DB0",
-        "Secondary": "#9DC7DD",
-        "Accent": "#9ED17B",
-        "Warning": "#F7941D",
-        "Danger": "#ED1C24",
-        "Purple": "#8B5CF6",
+        "Secondary": "#9CBBD2",
+        "Accent": "#E8832A",
+        "Warning": "#EFC39E",
+        "Danger": "#B84A43",
+        "Purple": "#5B6168",
     }
-    COLOR_LIST = ["#367DB0", "#9DC7DD", "#9ED17B", "#F7941D", "#ED1C24", "#8B5CF6"]
+    COLOR_LIST = ["#367DB0", "#9CBBD2", "#E8832A", "#EFC39E", "#5B6168", "#B7BEC6"]
     PALETTES = {
+        "blue-orange": COLOR_LIST,
         "blue-green": COLOR_LIST,
         "nature": ["#E64B35", "#4DBBD5", "#00A087", "#3C5488", "#F39B7F", "#8491B4", "#91D1C2", "#DC0000"],
         "npg": ["#E64B35", "#4DBBD5", "#00A087", "#3C5488", "#F39B7F", "#8491B4", "#91D1C2", "#DC0000"],
@@ -63,10 +64,10 @@ class PlotConfig:
     }
     COLOR_PRIMARY = "#367DB0"
     COLOR_SECONDARY = "#9DC7DD"
-    COLOR_ACCENT = "#9ED17B"
-    COLOR_WARNING = "#F7941D"
-    COLOR_DANGER = "#ED1C24"
-    COLOR_PURPLE = "#8B5CF6"
+    COLOR_ACCENT = "#E8832A"
+    COLOR_WARNING = "#EFC39E"
+    COLOR_DANGER = "#B84A43"
+    COLOR_PURPLE = "#5B6168"
     COLOR_BLACK = "black"
     COLOR_GRAY = "#666666"
 

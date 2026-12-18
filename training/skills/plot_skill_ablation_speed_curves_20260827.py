@@ -38,6 +38,7 @@ from plot_config import (  # noqa: E402
     set_ylabel,
     setup_matplotlib,
 )
+from paper_style import BLUE, BLUE_MUTED, GRAY, ORANGE, ORANGE_MUTED, configure as configure_style  # noqa: E402
 
 
 LINE_RE = re.compile(
@@ -61,11 +62,11 @@ DRIVE_LIVE_METHODS = [
 COLLECT_SCRATCH_PATTERN = "collect_stagecmp_scratch_cf_20260827.log"
 
 METHOD_COLORS = {
-    "BC+PPO+CF": PlotConfig.COLOR_PRIMARY,
-    "PPO+CF (no BC)": PlotConfig.COLOR_WARNING,
-    "BC+PPO (no CF)": PlotConfig.COLOR_ACCENT,
-    "BC-only": PlotConfig.COLOR_PRIMARY,
-    "PPO from scratch": PlotConfig.COLOR_WARNING,
+    "BC+PPO+CF": BLUE,
+    "PPO+CF (no BC)": ORANGE_MUTED,
+    "BC+PPO (no CF)": ORANGE,
+    "BC-only": BLUE,
+    "PPO from scratch": BLUE_MUTED,
 }
 METHOD_MARKERS = {
     "BC+PPO+CF": "o",
@@ -75,9 +76,9 @@ METHOD_MARKERS = {
     "PPO from scratch": "^",
 }
 
-ABLATION_BLUE = "#2B6FAA"
-ABLATION_BLUE_MUTED = "#9ABBD3"
-ABLATION_ORANGE_MUTED = "#E9A56F"
+ABLATION_BLUE = BLUE
+ABLATION_BLUE_MUTED = BLUE_MUTED
+ABLATION_ORANGE_MUTED = ORANGE_MUTED
 
 STAGE_BOUNDARIES_M = [11.943296, 23.507840, 34.272768, 44.928192, 45.790272]
 MACRO_STAGES = [

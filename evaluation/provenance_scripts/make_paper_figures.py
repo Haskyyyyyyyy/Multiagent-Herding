@@ -27,20 +27,25 @@ FIG = OUT / "figures"
 OLD_FINAL = LAB / "experiments" / "paper_final_8.21"
 OLD_RESULTS = LAB / "experiments" / "paper_todo_8.05" / "results"
 ROBUSTNESS_R50 = OUT / "results" / "robustness_r50"
-SKILL = Path("/home/im3group/.codex/skills/blue-green-plot/scripts")
-FONT = Path("/home/im3group/.local/share/fonts/Arial.ttf")
-sys.path.insert(0, str(SKILL))
+STYLE_DIR = Path(__file__).resolve().parents[1] / "../scripts/paper_plot_style"
+STYLE_DIR = STYLE_DIR.resolve()
+sys.path.insert(0, str(STYLE_DIR))
+FONT = Path.home() / ".local/share/fonts/Arial.ttf"
 from plot_config import PlotConfig, apply_axis_style, save_figure, setup_matplotlib  # noqa: E402
+from paper_style import (  # noqa: E402
+    BLUE,
+    BLUE_MUTED,
+    GRAY,
+    GRAY_LIGHT,
+    INK,
+    ORANGE,
+    ORANGE_MUTED,
+    RED,
+    configure as configure_style,
+)
 
 
-BLUE = "#367DB0"
-GREEN = "#2A9D78"
-PURPLE = "#8A6BB8"
-ORANGE = "#E8832A"
-GRAY = "#50545A"
-LIGHT_GRAY = "#B8BDC5"
-INK = "#1F252C"
-RED = "#C9423A"
+LIGHT_GRAY = GRAY_LIGHT
 
 ORDER = ["ours", "hpg", "outmost", "single_mixed", "strombom"]
 LABELS = {
@@ -52,9 +57,9 @@ LABELS = {
 }
 STYLE = {
     "ours": (BLUE, "-"),
-    "hpg": (GREEN, "--"),
-    "outmost": (PURPLE, ":"),
-    "single_mixed": (ORANGE, "-."),
+    "hpg": (BLUE_MUTED, "--"),
+    "outmost": (GRAY_LIGHT, ":"),
+    "single_mixed": (ORANGE_MUTED, "-."),
     "strombom": (GRAY, (0, (6, 2))),
 }
 OLD_METHODS = {
@@ -66,35 +71,7 @@ OLD_METHODS = {
 
 
 def configure() -> None:
-    if not FONT.exists():
-        raise FileNotFoundError(f"Arial font is required at {FONT}")
-    font_manager.fontManager.addfont(str(FONT))
-    setup_matplotlib()
-    plt.rcParams.update(
-        {
-            "font.family": "sans-serif",
-            "font.sans-serif": ["Arial"],
-            "font.size": 8.0,
-            "axes.titlesize": 8.7,
-            "axes.titleweight": "normal",
-            "axes.labelsize": 8.2,
-            "xtick.labelsize": 7.1,
-            "ytick.labelsize": 7.1,
-            "legend.fontsize": 7.1,
-            "axes.linewidth": 0.75,
-            "axes.edgecolor": INK,
-            "axes.labelcolor": INK,
-            "xtick.color": INK,
-            "ytick.color": INK,
-            "figure.facecolor": "white",
-            "axes.facecolor": "white",
-            "savefig.facecolor": "white",
-            "pdf.fonttype": 42,
-            "ps.fonttype": 42,
-            "svg.fonttype": "none",
-        }
-    )
-    PlotConfig.OUTPUT_DPI = 600
+    configure_style(font_size=8.0)
 
 
 def clean(ax: plt.Axes) -> None:
@@ -105,7 +82,7 @@ def clean(ax: plt.Axes) -> None:
     ax.tick_params(direction="out", pad=2)
 
 
-def panel(ax: plt.Axes, letter: str, x: float = -0.16, y: float = 1.08) -> None:
+def panel(ax: plt.Axes, letter: str, x: float = 0.0, y: float = 1.08) -> None:
     ax.text(x, y, letter, transform=ax.transAxes, fontsize=9.5, fontweight="bold", color=INK, va="top")
 
 
@@ -1508,7 +1485,7 @@ def main() -> None:
     manifest = {
         "figures": sorted(path.name for path in FIG.glob("*.png")),
         "font": str(FONT),
-        "style": "blue-green paper plot; Arial; no background grid",
+        "style": "blue-orange paper plot; Arial; no background grid",
         "classifier_decision_threshold": 0.5,
         "selected_skill_pca_note": (
             "The supplementary selected-segment panel is a visualization, not an "

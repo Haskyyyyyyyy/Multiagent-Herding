@@ -24,18 +24,15 @@ import pandas as pd
 RELEASE = Path(__file__).resolve().parents[2]
 FIG_DIR = RELEASE / "evaluation" / "figures" / "lock90_current_metrics_by_flock_size"
 DATA_DIR = FIG_DIR / "data"
-SKILL_STYLE = Path("/home/im3group/.codex/skills/blue-green-plot/scripts")
-FONT = Path("/home/im3group/.local/share/fonts/Arial.ttf")
+SKILL_STYLE = Path(__file__).resolve().parents[1] / "../scripts/paper_plot_style"
+SKILL_STYLE = SKILL_STYLE.resolve()
+FONT = Path.home() / ".local/share/fonts/Arial.ttf"
 sys.path.insert(0, str(SKILL_STYLE))
 from plot_config import PlotConfig, apply_axis_style, save_figure, setup_matplotlib  # noqa: E402
+from paper_style import BLUE, BLUE_MUTED, GRAY, GRAY_LIGHT, INK, ORANGE_MUTED, configure as configure_style  # noqa: E402
 
 
-BLUE = "#367DB0"
-GREEN = "#2A9D78"
-PURPLE = "#8A6BB8"
 ORANGE = "#E8832A"
-GRAY = "#50545A"
-INK = "#1F252C"
 
 ORDER = ["ours", "hpg", "outmost", "single_mixed", "strombom"]
 LABELS = {
@@ -47,9 +44,9 @@ LABELS = {
 }
 STYLE = {
     "ours": (BLUE, "-"),
-    "hpg": (GREEN, "--"),
-    "outmost": (PURPLE, ":"),
-    "single_mixed": (ORANGE, "-."),
+    "hpg": (BLUE_MUTED, "--"),
+    "outmost": (GRAY_LIGHT, ":"),
+    "single_mixed": (ORANGE_MUTED, "-."),
     "strombom": (GRAY, (0, (6, 2))),
 }
 

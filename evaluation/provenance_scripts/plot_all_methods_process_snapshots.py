@@ -10,28 +10,32 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib import font_manager
 from matplotlib.collections import LineCollection
-from matplotlib.colors import to_rgba
 from matplotlib.lines import Line2D
 from matplotlib.patches import Circle, Patch
 import numpy as np
 import pandas as pd
 
 
-LAB = Path(__file__).resolve().parents[3]
-CASE_DIR = (
-    LAB
-    / "experiments"
-    / "paper_final_new_head_8.22"
-    / "case_study_dynamic_division"
-    / "selected_H2_S30_O3_seed15762525"
-)
-SKILL = Path("/home/im3group/.codex/skills/blue-green-plot/scripts")
-FONT = Path("/home/im3group/.local/share/fonts/Arial.ttf")
-sys.path.insert(0, str(SKILL))
+PKG = Path(__file__).resolve().parents[2]
+CASE_DIR = PKG / "evaluation" / "case_study" / "selected_H2_S30_O3_seed15762525"
+STYLE_DIR = PKG / "scripts" / "paper_plot_style"
+sys.path.insert(0, str(STYLE_DIR))
 
-from plot_config import PlotConfig, apply_axis_style, save_figure, setup_matplotlib  # noqa: E402
+from paper_style import (  # noqa: E402
+    BLUE,
+    BLUE_MUTED,
+    GRAY,
+    GRAY_LIGHT,
+    INK,
+    ORANGE,
+    ORANGE_MUTED,
+    RED,
+    add_gradient_trajectory,
+    clean_axes,
+    configure as configure_style,
+    save_publication_figure,
+)
 
 
 METHODS = [
@@ -41,50 +45,20 @@ METHODS = [
     ("single_mixed_policy", "Single Mixed PPO"),
     ("strombom_rule", "Strombom Rule"),
 ]
-PHASES = [0.20, 0.40, 0.60, 0.90, 1.00]
+DISPLAY_STEPS = [0, 140, 284, 400, 600, 1000]
 
-SHEEP = "#7999C8"
-SHEEP_TRAJECTORY = "#82919C"
-CORE_TRAJECTORY = "#53616D"
-DRIVE = "#27699F"
-COLLECT = "#D66F1E"
-BASELINE = "#9B3A36"
-GOAL_FILL = "#F8D7CD"
-GOAL_EDGE = "#EDB9AC"
-INK = "#20262D"
+SHEEP = BLUE_MUTED
+SHEEP_TRAJECTORY = GRAY_LIGHT
+CORE_TRAJECTORY = GRAY
+DRIVE = BLUE
+COLLECT = ORANGE
+BASELINE = RED
+GOAL_FILL = "#F7E4D2"
+GOAL_EDGE = ORANGE_MUTED
 
 
 def configure() -> None:
-    if not FONT.exists():
-        raise FileNotFoundError(f"Arial font is required at {FONT}")
-    font_manager.fontManager.addfont(str(FONT))
-    setup_matplotlib()
-    plt.rcParams.update(
-        {
-            "font.family": "sans-serif",
-            "font.sans-serif": ["Arial"],
-            "font.size": 7.0,
-            "axes.titlesize": 7.2,
-            "axes.titleweight": "normal",
-            "legend.fontsize": 6.2,
-            "axes.linewidth": 0.55,
-            "axes.edgecolor": INK,
-            "figure.facecolor": "white",
-            "axes.facecolor": "white",
-            "savefig.facecolor": "white",
-            "pdf.fonttype": 42,
-            "ps.fonttype": 42,
-            "svg.fonttype": "none",
-        }
-    )
-    PlotConfig.OUTPUT_DPI = 600
-
-
-def blend(color: str, progress: np.ndarray, early_white: float) -> np.ndarray:
-    base = np.asarray(to_rgba(color), dtype=float)
-    white = np.ones(4, dtype=float)
-    start = early_white * white + (1.0 - early_white) * base
-    return start[None, :] + progress[:, None] * (base - start)[None, :]
+    configure_style(font_size=7.6)
 
 
 def raw_gradient(
@@ -95,22 +69,7 @@ def raw_gradient(
     zorder: int,
     early_white: float,
 ) -> None:
-    points = np.asarray(points, dtype=float)
-    points = points[np.isfinite(points).all(axis=1)]
-    if len(points) < 2:
-        return
-    segments = np.stack([points[:-1], points[1:]], axis=1)
-    progress = np.linspace(0.0, 1.0, len(segments))
-    ax.add_collection(
-        LineCollection(
-            segments,
-            colors=blend(color, progress, early_white),
-            linewidths=linewidth,
-            capstyle="butt",
-            joinstyle="miter",
-            zorder=zorder,
-        )
-    )
+    add_gradient_trajectory(ax, points, color, linewidth=linewidth, early_white=early_white, zorder=zorder)
 
 
 def role_gradient(ax: plt.Axes, history: pd.DataFrame) -> None:
@@ -125,7 +84,9 @@ def role_gradient(ax: plt.Axes, history: pd.DataFrame) -> None:
     for skill in np.unique(skills):
         mask = skills == skill
         color = COLLECT if int(skill) > 0 else DRIVE
-        colors[mask] = blend(color, progress[mask], early_white=0.88)
+        from paper_style import blend_color
+
+        colors[mask] = blend_color(color, progress[mask], early_white=0.88)
     ax.add_collection(
         LineCollection(
             segments,
@@ -139,12 +100,10 @@ def role_gradient(ax: plt.Axes, history: pd.DataFrame) -> None:
 
 
 def style_axis(ax: plt.Axes, xlim: tuple[float, float], ylim: tuple[float, float]) -> None:
-    apply_axis_style(ax)
-    ax.grid(False)
+    clean_axes(ax, equal=True)
     ax.tick_params(bottom=False, left=False, labelbottom=False, labelleft=False)
     ax.set_xlim(*xlim)
     ax.set_ylim(*ylim)
-    ax.set_aspect("equal", adjustable="box")
     for spine in ax.spines.values():
         spine.set_visible(True)
         spine.set_linewidth(0.55)
@@ -168,7 +127,7 @@ def plot_grid() -> None:
     xlim = (float(lo[0] - margin), float(hi[0] + margin))
     ylim = (float(lo[1] - margin), float(hi[1] + margin))
 
-    fig, axes = plt.subplots(5, 5, figsize=(7.2, 6.35), constrained_layout=False)
+    fig, axes = plt.subplots(5, len(DISPLAY_STEPS), figsize=(10.2, 6.0), constrained_layout=False)
     schedule_rows: list[dict[str, object]] = []
 
     for row, (method, label) in enumerate(METHODS):
@@ -178,9 +137,9 @@ def plot_grid() -> None:
         goal = (float(result["goal_x"]), float(result["goal_y"]))
         goal_radius = float(result["goal_radius"])
 
-        for col, phase in enumerate(PHASES):
+        for col, requested_step in enumerate(DISPLAY_STEPS):
             ax = axes[row, col]
-            step = nearest_step(method_trace, int(round(total_steps * phase)))
+            step = nearest_step(method_trace, int(requested_step))
             frame = method_trace.loc[method_trace["step"].eq(step)]
             history = method_trace.loc[method_trace["step"].le(step)]
             sheep = frame.loc[frame["entity"].eq("sheep")]
@@ -257,12 +216,21 @@ def plot_grid() -> None:
 
             if row == 0:
                 role_text = " + ".join(current_roles)
-                ax.set_title(f"{int(round(phase * 100))}%\n{role_text}", pad=2.5, color=INK)
+                ax.set_title(
+                    f"Step {requested_step}\n{role_text}" if role_text else f"Step {requested_step}",
+                    pad=2.5,
+                    color=INK,
+                )
             style_axis(ax, xlim, ylim)
+            if col == len(DISPLAY_STEPS) - 1:
+                outcome_color = "#2F855A" if bool(result["success"]) else RED
+                for spine in ax.spines.values():
+                    spine.set_color(outcome_color)
+                    spine.set_linewidth(1.0)
             schedule_rows.append(
                 {
                     "method": label,
-                    "phase_percent": int(round(phase * 100)),
+                    "requested_step": int(requested_step),
                     "step": step,
                     "roles": "+".join(current_roles) if method == "classifier_topk_target_policy" else "",
                     "success": bool(result["success"]),
@@ -270,7 +238,7 @@ def plot_grid() -> None:
                 }
             )
 
-    fig.subplots_adjust(left=0.135, right=0.995, bottom=0.095, top=0.925, hspace=0.12, wspace=0.08)
+    fig.subplots_adjust(left=0.105, right=0.995, bottom=0.105, top=0.915, hspace=0.20, wspace=0.06)
     for row, (method, label) in enumerate(METHODS):
         result = summary.loc[method]
         outcome = "success" if bool(result["success"]) else "not completed"
@@ -305,12 +273,11 @@ def plot_grid() -> None:
         columnspacing=0.72,
     )
 
-    output_base = CASE_DIR / "figures" / "fig12_all_methods_process_snapshots"
-    save_figure(fig, str(output_base), formats=("png", "svg"))
-    fig.savefig(output_base.with_suffix(".pdf"), bbox_inches="tight", pad_inches=0.04)
+    output_base = CASE_DIR / "figures" / "fig12_all_methods_process_snapshots_600step"
+    save_publication_figure(fig, output_base, formats=("png",))
     plt.close(fig)
     pd.DataFrame(schedule_rows).to_csv(CASE_DIR / "all_methods_snapshot_schedule.csv", index=False)
-    print(f"Wrote {output_base}.[png|svg|pdf]")
+    print(f"Wrote {output_base}.[png|pdf]")
 
 
 def main() -> None:

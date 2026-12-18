@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Runtime helper for blue-green plot_config-based matplotlib styling."""
+"""Runtime helper for blue-orange plot_config-based matplotlib styling."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from matplotlib import colors as mcolors
 
 BUNDLED_CONFIG_PATH = Path(__file__).with_name("plot_config.py")
 PAIR_A_FALLBACK_COLOR = "#367DB0"
-PAIR_B_FALLBACK_COLOR = "#9ED17B"
+PAIR_B_FALLBACK_COLOR = "#E8832A"
 
 
 def _resolve_plot_config_path(config_root: str | Path | None = None) -> Path:
@@ -357,7 +357,7 @@ def add_style_args(parser, *, prefix: str = "plot"):
     parser.add_argument(
         f"--{prefix}-palette",
         default=None,
-        help="Named palette from PlotConfig.PALETTES, e.g. blue-green, nature, jama, lancet, okabe-ito.",
+        help="Named palette from PlotConfig.PALETTES, e.g. blue-orange, nature, jama, lancet, okabe-ito.",
     )
     parser.add_argument(
         f"--{prefix}-colors",

@@ -23,10 +23,10 @@ Baseline checkpoints are in `models/baselines/`. Runtime settings are documented
 
 ## Run
 
-Python 3.10+ and PyTorch are required. From this directory:
+Use Python 3.12 and PyTorch for the frozen V2 replay. Run these commands from the repository root.
 
 ```sh
-python -m pip install -r src/requirements-lite.txt
+python -m pip install -r src/requirements-lite.txt numpy==1.26.2
 bash scripts/evaluate_smoke.sh
 ```
 
@@ -39,6 +39,18 @@ python scripts/run_v2_additional_suite.py --suite all --workers 4
 ```
 
 Existing evaluation records are reused by default; `--force` reruns the main/ablation suite. These suites are substantially larger than a smoke test.
+
+## Additional experiments and figures
+
+See [reproduction instructions and results](experiments/README.md) for the held-out classifier evaluation, paired allocation controls, short-budget Drive training and repeated flock separations. The frozen V2 evaluation requires NumPy 1.26.2 to reproduce the historical episode records. Install the [experiment dependencies](experiments/README.md#run-new-simulations) before running these commands.
+
+```bash
+bash experiments/run.sh verify
+bash experiments/run.sh smoke
+python scripts/make_v2_paper_figures.py
+```
+
+The first command checks the archived records. The second runs a short simulation check. The plotting command generates updated figures and summary tables in `runs/v2_figures/`. Use `--output PATH` to select another directory. Some historical scripts under `evaluation/provenance_scripts/` and `training/skills/` depend on additional training logs or the original research workspace.
 
 ## Data And Results
 
@@ -55,6 +67,6 @@ Original animal trajectories are not included. Re-training the classifier requir
 
 ## Export Scope
 
-This repository was prepared from the supplied research archive. Manuscripts, bibliography, LaTeX assets and manuscript-only figure assembly are excluded. Experimental graphs remain as result artifacts. Model weights and recorded results are preserved. Packaging changes comprise this README, data notes, ignore rules, model-path correction, and a new checksum inventory. `EXPORT_MANIFEST.json` records source-file hashes; `CHECKSUMS.sha256` describes the exported files.
+This repository was prepared from the supplied research archive. Manuscripts, bibliography and LaTeX sources are excluded. Experimental graphs remain as result artifacts. Model weights and recorded results are preserved. `EXPORT_MANIFEST.json` records source hashes from the original export. `CHECKSUMS.sha256` covers the current distribution, including the updated plotting tools and the subsequent experiments.
 
 No software or model license is inferred by this export.

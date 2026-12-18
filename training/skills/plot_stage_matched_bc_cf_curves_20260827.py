@@ -33,6 +33,7 @@ from plot_config import (  # noqa: E402
     set_ylabel,
     setup_matplotlib,
 )
+from paper_style import BLUE, BLUE_MUTED, GRAY, ORANGE, ORANGE_MUTED, configure as configure_style  # noqa: E402
 
 
 LINE_RE = re.compile(
@@ -42,10 +43,10 @@ LINE_RE = re.compile(
 
 METHOD_ORDER = ("BC+CF", "BC+delta", "Scratch+CF", "Scratch+delta")
 METHOD_COLORS = {
-    "BC+CF": PlotConfig.COLOR_PRIMARY,
-    "BC+delta": PlotConfig.COLOR_ACCENT,
-    "Scratch+CF": PlotConfig.COLOR_WARNING,
-    "Scratch+delta": PlotConfig.COLOR_PURPLE,
+    "BC+CF": BLUE,
+    "BC+delta": ORANGE,
+    "Scratch+CF": ORANGE_MUTED,
+    "Scratch+delta": GRAY,
 }
 METHOD_MARKERS = {
     "BC+CF": "o",
